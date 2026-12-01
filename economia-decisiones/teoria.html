@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Economía para la Toma de Decisiones — 7 Variables Fundamentales</title>
+<style>
+/* ── Reset & Base ── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: #0a0a12;
+  color: #e2e8f0;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #0a0a12; }
+::-webkit-scrollbar-thumb { background: #1e1e2e; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #2a2a3e; }
+
+/* ── Header ── */
+.header {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 1.5rem; height: 60px;
+  background: rgba(10,10,18,.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.header-brand {
+  font-weight: 700; font-size: 1.05rem; color: #14b8a6;
+  text-decoration: none; letter-spacing: .3px;
+}
+.header-brand:hover { color: #2dd4bf; }
+.header-back {
+  font-size: .9rem; color: #94a3b8; text-decoration: none;
+  transition: color .2s;
+}
+.header-back:hover { color: #e2e8f0; }
+.hamburger {
+  display: none; background: none; border: none; cursor: pointer;
+  flex-direction: column; gap: 5px; padding: 4px;
+}
+.hamburger span {
+  display: block; width: 22px; height: 2px; background: #e2e8f0;
+  border-radius: 2px; transition: transform .3s, opacity .3s;
+}
+.hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ── Layout ── */
+.layout { display: flex; min-height: calc(100vh - 60px); }
+
+/* ── Sidebar ── */
+.sidebar {
+  position: sticky; top: 60px; align-self: flex-start;
+  width: 270px; min-width: 270px; height: calc(100vh - 60px);
+  overflow-y: auto; padding: 1.5rem 1rem;
+  background: #13131f;
+  border-right: 1px solid rgba(255,255,255,.08);
+}
+.sidebar-title {
+  font-size: .7rem; text-transform: uppercase; letter-spacing: 1.5px;
+  color: #64748b; margin-bottom: 1rem; padding-left: .75rem;
+}
+.sidebar-nav { list-style: none; }
+.sidebar-nav li { margin-bottom: 2px; }
+.sidebar-nav a {
+  display: flex; align-items: center; gap: .6rem;
+  padding: .6rem .75rem; border-radius: 8px;
+  color: #94a3b8; text-decoration: none; font-size: .88rem;
+  transition: background .2s, color .2s;
+}
+.sidebar-nav a:hover { background: rgba(255,255,255,.05); color: #e2e8f0; }
+.sidebar-nav a.active { background: rgba(20,184,166,.1); color: #14b8a6; font-weight: 600; }
+.sidebar-nav .nav-icon { font-size: 1.1rem; width: 1.4rem; text-align: center; }
+.sidebar-overlay {
+  display: none; position: fixed; inset: 0; z-index: 49;
+  background: rgba(0,0,0,.5); backdrop-filter: blur(4px);
+}
+
+/* ── Main ── */
+.main { flex: 1; min-width: 0; padding: 2.5rem 2.5rem 4rem; max-width: 900px; margin: 0 auto; }
+
+/* ── Hero ── */
+.hero { margin-bottom: 3rem; }
+.hero h1 { font-size: 2rem; font-weight: 800; color: #f1f5f9; line-height: 1.25; margin-bottom: .5rem; }
+.hero .subtitle { font-size: 1.05rem; color: #94a3b8; }
+
+/* ── Section ── */
+.section { margin-bottom: 3.5rem; }
+.section-header {
+  display: flex; align-items: center; gap: .6rem;
+  margin-bottom: 1.25rem; padding-bottom: .75rem;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.section-icon { font-size: 1.5rem; }
+.section-title { font-size: 1.4rem; font-weight: 700; color: #f1f5f9; }
+
+/* ── Cards ── */
+.card {
+  background: #13131f;
+  border: 1px solid rgba(255,255,255,.08);
+  border-left: 3px solid var(--accent, #14b8a6);
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+  transition: transform .2s, box-shadow .2s;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0,0,0,.35);
+}
+.card h3 {
+  font-size: 1rem; font-weight: 700; color: #f1f5f9;
+  margin-bottom: .5rem;
+}
+.card p, .card li { color: #cbd5e1; font-size: .92rem; }
+.card ul { padding-left: 1.25rem; margin-top: .4rem; }
+.card li { margin-bottom: .3rem; }
+.card strong { color: #e2e8f0; }
+
+/* ── Comparison Table ── */
+.comparison-table {
+  width: 100%; border-collapse: collapse; margin-top: .75rem;
+  font-size: .88rem;
+}
+.comparison-table th {
+  text-align: left; padding: .6rem .8rem;
+  background: #1e1e2e; color: #14b8a6;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+  font-weight: 600;
+}
+.comparison-table td {
+  padding: .6rem .8rem; color: #cbd5e1;
+  border-bottom: 1px solid rgba(255,255,255,.05);
+  vertical-align: top;
+}
+.comparison-table tr:last-child td { border-bottom: none; }
+
+/* ── Highlight Card ── */
+.highlight-card {
+  background: #1e1e2e;
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: .75rem;
+}
+.highlight-card .label {
+  font-size: .75rem; text-transform: uppercase; letter-spacing: 1px;
+  color: var(--accent, #14b8a6); font-weight: 700; margin-bottom: .3rem;
+}
+
+/* ── Sub-cards grid ── */
+.sub-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: .75rem; margin-top: .75rem; }
+.sub-card {
+  background: #1e1e2e;
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 8px;
+  padding: 1rem 1.15rem;
+  transition: transform .2s, box-shadow .2s;
+}
+.sub-card:hover { transform: translateY(-1px); box-shadow: 0 4px 15px rgba(0,0,0,.3); }
+.sub-card h4 { font-size: .9rem; font-weight: 700; color: #f1f5f9; margin-bottom: .35rem; }
+.sub-card p { font-size: .85rem; color: #94a3b8; }
+
+/* ── Structured list cards ── */
+.struct-cards { display: flex; flex-direction: column; gap: .75rem; margin-top: .75rem; }
+.struct-card {
+  background: #1e1e2e;
+  border: 1px solid rgba(255,255,255,.06);
+  border-left: 3px solid var(--accent, #14b8a6);
+  border-radius: 8px;
+  padding: 1rem 1.15rem;
+}
+.struct-card h4 { font-size: .92rem; font-weight: 700; color: #f1f5f9; margin-bottom: .3rem; }
+.struct-card p, .struct-card li { font-size: .85rem; color: #94a3b8; }
+.struct-card ul { padding-left: 1.15rem; margin-top: .3rem; }
+
+/* ── Footer ── */
+.footer {
+  text-align: center; padding: 2rem 1rem;
+  color: #475569; font-size: .82rem;
+  border-top: 1px solid rgba(255,255,255,.06);
+}
+.footer a { color: #14b8a6; text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .hamburger { display: flex; }
+  .sidebar {
+    position: fixed; top: 60px; left: -280px; z-index: 50;
+    width: 270px; min-width: 270px;
+    transition: left .3s ease;
+    background: #13131f;
+  }
+  .sidebar.open { left: 0; }
+  .sidebar-overlay.show { display: block; }
+  .main { padding: 1.5rem 1.25rem 3rem; }
+  .hero h1 { font-size: 1.5rem; }
+  .sub-cards { grid-template-columns: 1fr; }
+  .comparison-table { font-size: .8rem; }
+  .comparison-table th, .comparison-table td { padding: .45rem .5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── Header ── -->
+<header class="header">
+  <div style="display:flex;align-items:center;gap:1rem;">
+    <button class="hamburger" id="hamburgerBtn" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="https://joacodelacorte.netlify.app" class="header-brand">Apuntes · Joaco</a>
+  </div>
+  <a href="../apuntes/" class="header-back">← Apuntes</a>
+</header>
+
+<!-- ── Layout ── -->
+<div class="layout">
+
+  <!-- Sidebar Overlay -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-title">Variables</div>
+    <ul class="sidebar-nav" id="sidebarNav">
+      <li><a href="#tipo-de-cambio"><span class="nav-icon">💱</span>Tipo de Cambio</a></li>
+      <li><a href="#inflacion"><span class="nav-icon">📈</span>Inflación</a></li>
+      <li><a href="#tasa-de-interes"><span class="nav-icon">🏦</span>Tasa de Interés</a></li>
+      <li><a href="#balanza-comercial"><span class="nav-icon">⚖️</span>Balanza Comercial</a></li>
+      <li><a href="#balanza-de-pagos"><span class="nav-icon">🌐</span>Balanza de Pagos</a></li>
+      <li><a href="#situacion-fiscal"><span class="nav-icon">🏛️</span>Situación Fiscal</a></li>
+      <li><a href="#deuda-publica"><span class="nav-icon">📊</span>Deuda Pública</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main">
+
+    <!-- Hero -->
+    <div class="hero">
+      <h1>Economía para la Toma de Decisiones</h1>
+      <p class="subtitle">Análisis de las variables macroeconómicas clave para la toma de decisiones.</p>
+    </div>
+
+    <!-- ═══ 1. TIPO DE CAMBIO ═══ -->
+    <section class="section" id="tipo-de-cambio">
+      <div class="section-header">
+        <span class="section-icon">💱</span>
+        <h2 class="section-title">Tipo de Cambio</h2>
+      </div>
+
+      <div class="card" style="--accent:#3b82f6">
+        <h3>Definición</h3>
+        <p>El tipo de cambio es el precio de una moneda en términos de otra. Es una de las variables más relevantes para las decisiones económicas de empresas e individuos.</p>
+      </div>
+
+      <div class="card" style="--accent:#3b82f6">
+        <h3>Tipo de Cambio Nominal</h3>
+        <p>Es el precio de la moneda doméstica expresado en unidades de moneda extranjera.</p>
+        <ul>
+          <li><strong>Apreciación:</strong> la moneda local puede comprar más unidades de moneda extranjera.</li>
+          <li><strong>Depreciación:</strong> la moneda local puede comprar menos unidades de moneda extranjera.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="--accent:#3b82f6">
+        <h3>Tipo de Cambio Real</h3>
+        <p>Tiene en cuenta los niveles de precios domésticos y extranjeros. Cuantifica el precio de una canasta de bienes en un país en relación con la misma canasta en otro país.</p>
+        <p>Es el indicador más preciso del poder adquisitivo relativo entre dos economías.</p>
+      </div>
+    </section>
+
+    <!-- ═══ 2. INFLACIÓN ═══ -->
+    <section class="section" id="inflacion">
+      <div class="section-header">
+        <span class="section-icon">📈</span>
+        <h2 class="section-title">Inflación</h2>
+      </div>
+
+      <div class="card" style="--accent:#ef4444">
+        <h3>Definición</h3>
+        <p>Aumento generalizado y sostenido de los precios durante un período. Refleja la pérdida de poder adquisitivo de la moneda. Se mide utilizando índices de precios (canasta ponderada de bienes y servicios).</p>
+      </div>
+
+      <div class="card" style="--accent:#ef4444">
+        <h3>Causas (visión ortodoxa)</h3>
+        <div class="sub-cards">
+          <div class="sub-card">
+            <h4>Por demanda</h4>
+            <p>La demanda excede la capacidad de producción e importación → los precios suben.</p>
+          </div>
+          <div class="sub-card">
+            <h4>Por costos</h4>
+            <p>Suben los precios de las materias primas → los productores trasladan los costos al consumidor.</p>
+          </div>
+          <div class="sub-card">
+            <h4>Autoconstruida</h4>
+            <p>Aumentos futuros anticipados → ajuste gradual preventivo de precios.</p>
+          </div>
+          <div class="sub-card">
+            <h4>Por expectativas</h4>
+            <p>Circular: los agentes suben precios para contrarrestar la inflación esperada.</p>
+          </div>
+        </div>
+        <p style="margin-top:.75rem;font-size:.88rem;color:#94a3b8;">Además, economías concentradas con pocos proveedores generan fijadores de precios sin competencia.</p>
+      </div>
+
+      <div class="card" style="--accent:#ef4444">
+        <h3>Clasificación por magnitud</h3>
+        <table class="comparison-table">
+          <thead>
+            <tr><th>Tipo</th><th>Características</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Moderada</strong></td>
+              <td>Aumento lento de precios. La gente confía en la moneda. Se firman contratos a largo plazo.</td>
+            </tr>
+            <tr>
+              <td><strong>Galopante</strong></td>
+              <td>30–240% anual. Contratos indexados a precios o moneda extranjera. La gente minimiza la tenencia de efectivo.</td>
+            </tr>
+            <tr>
+              <td><strong>Hiperinflación</strong></td>
+              <td>50% mensual (~13.000% anual). Crisis severa, ajustes salariales diarios. Causada por emisión monetaria descontrolada.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card" style="--accent:#ef4444">
+        <h3>¿Cómo frenarla?</h3>
+        <p>Los Bancos Centrales suben la tasa de interés de deuda pública → sube la tasa de créditos al consumo → baja la demanda. <strong>Contrapartida:</strong> frena la industria, puede causar estancamiento y desempleo.</p>
+      </div>
+    </section>
+
+    <!-- ═══ 3. TASA DE INTERÉS ═══ -->
+    <section class="section" id="tasa-de-interes">
+      <div class="section-header">
+        <span class="section-icon">🏦</span>
+        <h2 class="section-title">Tasa de Interés</h2>
+      </div>
+
+      <div class="card" style="--accent:#8b5cf6">
+        <h3>Definición</h3>
+        <p>Es el precio del dinero: lo que los prestatarios pagan por el uso temporal de fondos.</p>
+        <p>Tiene dos componentes: <strong>compensación por inflación</strong> + <strong>retorno real</strong> (cubre el riesgo de insolvencia y la pérdida de liquidez).</p>
+      </div>
+
+      <div class="card" style="--accent:#8b5cf6">
+        <h3>Tipos de tasa</h3>
+        <ul>
+          <li><strong>Tasa pasiva:</strong> la que pagan las instituciones sobre depósitos (ej. plazo fijo).</li>
+          <li><strong>Tasa activa:</strong> la que se cobra sobre préstamos.</li>
+        </ul>
+        <p style="margin-top:.5rem;">A mayor plazo → mayor interés (más riesgo). La tasa activa siempre es mayor que la tasa pasiva.</p>
+      </div>
+    </section>
+
+    <!-- ═══ 4. BALANZA COMERCIAL ═══ -->
+    <section class="section" id="balanza-comercial">
+      <div class="section-header">
+        <span class="section-icon">⚖️</span>
+        <h2 class="section-title">Balanza Comercial</h2>
+      </div>
+
+      <div class="card" style="--accent:#f59e0b">
+        <h3>Definición</h3>
+        <p>Registra las importaciones y exportaciones de un país en términos estrictamente comerciales.</p>
+        <p><strong>Saldo = Exportaciones − Importaciones</strong> (excluye servicios y transacciones de capital).</p>
+      </div>
+
+      <div class="card" style="--accent:#f59e0b">
+        <h3>Resultados posibles</h3>
+        <div class="sub-cards">
+          <div class="sub-card">
+            <h4>Superávit (favorable)</h4>
+            <p>Exportaciones > Importaciones. El país recibe más divisas de las que envía al exterior.</p>
+          </div>
+          <div class="sub-card">
+            <h4>Déficit (negativo)</h4>
+            <p>Exportaciones < Importaciones. Se consume más del exterior de lo que se vende.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 5. BALANZA DE PAGOS ═══ -->
+    <section class="section" id="balanza-de-pagos">
+      <div class="section-header">
+        <span class="section-icon">🌐</span>
+        <h2 class="section-title">Balanza de Pagos</h2>
+      </div>
+
+      <div class="card" style="--accent:#06b6d4">
+        <h3>Definición</h3>
+        <p>Instrumento que registra <strong>todas</strong> las operaciones de comercio de bienes/servicios y movimientos de capital entre países.</p>
+        <p>Usa contabilidad de partida doble: cada transacción genera un crédito y un débito de igual monto → el saldo final siempre es cero.</p>
+      </div>
+
+      <div class="card" style="--accent:#06b6d4">
+        <h3>1. Cuenta Corriente</h3>
+        <div class="struct-cards">
+          <div class="struct-card" style="--accent:#06b6d4">
+            <h4>Balanza comercial</h4>
+            <p>Importaciones y exportaciones de bienes.</p>
+          </div>
+          <div class="struct-card" style="--accent:#06b6d4">
+            <h4>Balanza de servicios</h4>
+            <p>Turismo, transporte, seguros, comunicaciones.</p>
+          </div>
+          <div class="struct-card" style="--accent:#06b6d4">
+            <h4>Ingresos / Rentas</h4>
+            <p>Patentes, derechos de autor, salarios, intereses, dividendos.</p>
+          </div>
+          <div class="struct-card" style="--accent:#06b6d4">
+            <h4>Transferencias corrientes</h4>
+            <p>Remesas (sin contraprestación).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="--accent:#06b6d4">
+        <h3>2. Cuenta de Capital y Financiera</h3>
+        <div class="struct-cards">
+          <div class="struct-card" style="--accent:#06b6d4">
+            <h4>Cuenta de capital</h4>
+            <p>Operaciones unilaterales, adquisición/venta de activos no financieros.</p>
+          </div>
+          <div class="struct-card" style="--accent:#06b6d4">
+            <h4>Cuenta financiera</h4>
+            <p>Inversión directa, inversión de cartera, otras inversiones.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="--accent:#06b6d4">
+        <h3>Componentes adicionales</h3>
+        <ul>
+          <li><strong>Variación de reservas:</strong> oro y divisas extranjeras.</li>
+          <li><strong>Errores y omisiones:</strong> partida de ajuste para cuadrar el balance.</li>
+        </ul>
+        <p style="margin-top:.5rem;">Déficit en cuenta corriente = importaciones > exportaciones (negativo). Superávit = exportaciones > importaciones.</p>
+      </div>
+    </section>
+
+    <!-- ═══ 6. SITUACIÓN FISCAL ═══ -->
+    <section class="section" id="situacion-fiscal">
+      <div class="section-header">
+        <span class="section-icon">🏛️</span>
+        <h2 class="section-title">Situación Fiscal</h2>
+      </div>
+
+      <div class="card" style="--accent:#10b981">
+        <h3>Definición</h3>
+        <p>Política de ingresos vs. gastos del sector público.</p>
+        <ul>
+          <li><strong>Superávit fiscal:</strong> ingresos > gastos.</li>
+          <li><strong>Déficit fiscal:</strong> gastos > ingresos.</li>
+        </ul>
+        <p style="margin-top:.4rem;">Ingresos = impuestos. Gastos = gasto público.</p>
+      </div>
+
+      <div class="card" style="--accent:#10b981">
+        <h3>Conceptos clave</h3>
+        <div class="highlight-card" style="--accent:#10b981">
+          <div class="label">Resultado Primario</div>
+          <p style="font-size:.9rem;color:#cbd5e1;">Ingresos − Gastos (corrientes o de capital), sin incluir intereses de deuda.</p>
+        </div>
+        <div class="highlight-card" style="--accent:#10b981">
+          <div class="label">Resultado Financiero</div>
+          <p style="font-size:.9rem;color:#cbd5e1;">Resultado Primario + pagos de intereses de deuda.</p>
+        </div>
+        <p style="margin-top:.6rem;font-size:.88rem;color:#94a3b8;">Escenario posible: resultado primario positivo pero resultado financiero negativo = no se genera lo suficiente para cubrir los costos de la deuda.</p>
+      </div>
+    </section>
+
+    <!-- ═══ 7. DEUDA PÚBLICA ═══ -->
+    <section class="section" id="deuda-publica">
+      <div class="section-header">
+        <span class="section-icon">📊</span>
+        <h2 class="section-title">Deuda Pública</h2>
+      </div>
+
+      <div class="card" style="--accent:#ec4899">
+        <h3>Definición</h3>
+        <p>Total de deudas y compromisos del Estado con el sector privado (individuos, empresas, instituciones, nacionales o extranjeras).</p>
+        <p>Se representa en títulos valores negociables: <strong>Letras del Tesoro</strong>, <strong>Bonos</strong> y <strong>Obligaciones del Estado</strong>.</p>
+        <p>Cada título = compromiso de pagar al titular un monto al vencimiento; bonos y obligaciones además pagan intereses periódicos (cupón).</p>
+      </div>
+
+      <div class="card" style="--accent:#ec4899">
+        <h3>Deuda vs. Déficit</h3>
+        <table class="comparison-table">
+          <thead>
+            <tr><th>Concepto</th><th>Descripción</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Déficit</strong></td>
+              <td>Diferencia entre ingresos y gastos durante un período (generalmente un ejercicio presupuestario). Es un <em>flujo</em>.</td>
+            </tr>
+            <tr>
+              <td><strong>Deuda</strong></td>
+              <td>Acumulación de déficits hasta un momento dado. Es un <em>stock</em>.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="margin-top:.6rem;font-size:.88rem;color:#94a3b8;">Ambos se expresan normalmente como porcentaje del PBI.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ── Footer ── -->
+<footer class="footer">
+  <p>Joaquín De La Corte · <a href="https://joacodelacorte.netlify.app" target="_blank">joacodelacorte.netlify.app</a></p>
+</footer>
+
+<!-- ── Script ── -->
+<script>
+(() => {
+  const hamburger = document.getElementById('hamburgerBtn');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('sidebarOverlay');
+  const navLinks = document.querySelectorAll('#sidebarNav a');
+  const sections = document.querySelectorAll('.section');
+
+  // Toggle mobile sidebar
+  function toggleSidebar() {
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('show');
+    hamburger.classList.toggle('active');
+  }
+  hamburger.addEventListener('click', toggleSidebar);
+  overlay.addEventListener('click', toggleSidebar);
+
+  // Close sidebar on link click (mobile)
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth <= 768) {
+        sidebar.classList.remove('open');
+        overlay.classList.remove('show');
+        hamburger.classList.remove('active');
+      }
+    });
+  });
+
+  // Active link on scroll
+  const observerOpts = { rootMargin: '-80px 0px -60% 0px', threshold: 0 };
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinks.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`#sidebarNav a[href="#${id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, observerOpts);
+  sections.forEach(s => observer.observe(s));
+})();
+</script>
+</body>
+</html>

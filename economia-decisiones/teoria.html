@@ -191,6 +191,62 @@ body {
 .footer a { color: #14b8a6; text-decoration: none; }
 .footer a:hover { text-decoration: underline; }
 
+/* ── Calculator ── */
+.calc-box {
+  background: #13131f;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-top: 1.25rem;
+}
+.calc-box h3 { font-size: 1.05rem; font-weight: 700; color: #14b8a6; margin-bottom: 1rem; display: flex; align-items: center; gap: .5rem; }
+.calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .75rem; margin-bottom: 1rem; }
+.calc-field label { display: block; font-size: .78rem; color: #94a3b8; margin-bottom: .25rem; text-transform: uppercase; letter-spacing: .5px; }
+.calc-field input, .calc-field select {
+  width: 100%; padding: .55rem .75rem;
+  background: #1e1e2e; color: #e2e8f0; border: 1px solid rgba(255,255,255,.12);
+  border-radius: 8px; font-size: .92rem; outline: none;
+  transition: border-color .2s;
+}
+.calc-field input:focus, .calc-field select:focus { border-color: #14b8a6; }
+.calc-field input::placeholder { color: #475569; }
+.calc-btn {
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: .6rem 1.4rem; background: #14b8a6; color: #0a0a12;
+  border: none; border-radius: 8px; font-weight: 700; font-size: .88rem;
+  cursor: pointer; transition: background .2s, transform .1s;
+}
+.calc-btn:hover { background: #2dd4bf; }
+.calc-btn:active { transform: scale(.97); }
+.calc-results {
+  display: none; margin-top: 1rem; padding: 1rem 1.25rem;
+  background: #1e1e2e; border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.08);
+}
+.calc-results.show { display: block; }
+.calc-result-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: .4rem 0; border-bottom: 1px solid rgba(255,255,255,.05);
+  font-size: .88rem;
+}
+.calc-result-row:last-child { border-bottom: none; }
+.calc-result-row .label { color: #94a3b8; }
+.calc-result-row .value { color: #f1f5f9; font-weight: 600; font-variant-numeric: tabular-nums; }
+.calc-result-row .value.positive { color: #34d399; }
+.calc-result-row .value.negative { color: #f87171; }
+.calc-chart-wrap { margin-top: 1rem; max-height: 320px; position: relative; }
+.calc-chart-wrap canvas { width: 100% !important; }
+
+.calc-featured {
+  background: linear-gradient(135deg, #13131f 0%, #1a1a2e 100%);
+  border: 1px solid rgba(20,184,166,.2);
+  border-radius: 14px;
+  padding: 1.75rem;
+  margin-bottom: 1.5rem;
+}
+.calc-featured h3 { font-size: 1.15rem; color: #2dd4bf; margin-bottom: .3rem; }
+.calc-featured .calc-subtitle { font-size: .88rem; color: #64748b; margin-bottom: 1.25rem; }
+
 /* ── Responsive ── */
 @media (max-width: 768px) {
   .hamburger { display: flex; }
@@ -207,6 +263,8 @@ body {
   .sub-cards { grid-template-columns: 1fr; }
   .comparison-table { font-size: .8rem; }
   .comparison-table th, .comparison-table td { padding: .45rem .5rem; }
+  .calc-grid { grid-template-columns: 1fr; }
+  .calc-featured { padding: 1.25rem; }
 }
 </style>
 </head>
@@ -240,6 +298,9 @@ body {
       <li><a href="#balanza-de-pagos"><span class="nav-icon">🌐</span>Balanza de Pagos</a></li>
       <li><a href="#situacion-fiscal"><span class="nav-icon">🏛️</span>Situación Fiscal</a></li>
       <li><a href="#deuda-publica"><span class="nav-icon">📊</span>Deuda Pública</a></li>
+      <li style="margin-top:.75rem;border-top:1px solid rgba(255,255,255,.08);padding-top:.75rem;">
+        <a href="#calculadoras"><span class="nav-icon">🧮</span>Calculadoras</a>
+      </li>
     </ul>
   </aside>
 
@@ -520,6 +581,161 @@ body {
       </div>
     </section>
 
+    <!-- ═══ CALCULADORAS INTERACTIVAS ═══ -->
+    <section class="section" id="calculadoras">
+      <div class="section-header">
+        <span class="section-icon">🧮</span>
+        <h2 class="section-title">Calculadoras Interactivas</h2>
+      </div>
+
+      <!-- ── CALC PRINCIPAL: Salario Real vs Inflación y TC ── -->
+      <div class="calc-featured">
+        <h3>💰 Salario Real vs Inflación y Tipo de Cambio</h3>
+        <p class="calc-subtitle">Calculá cómo la inflación y el tipo de cambio afectan tu salario real. Precargado con datos UOM Rama 17 (Sep 2025 → Sep 2026).</p>
+
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label>Salario inicial ($)</label>
+            <input type="number" id="sal-ini" value="1120019.76" step="0.01">
+          </div>
+          <div class="calc-field">
+            <label>TC inicial ($/USD)</label>
+            <input type="number" id="tc-ini" value="1400" step="0.01">
+          </div>
+          <div class="calc-field">
+            <label>Salario final ($)</label>
+            <input type="number" id="sal-fin" value="1327956" step="0.01">
+          </div>
+          <div class="calc-field">
+            <label>TC final ($/USD)</label>
+            <input type="number" id="tc-fin" value="1540" step="0.01">
+          </div>
+          <div class="calc-field">
+            <label>Inflación del período (%)</label>
+            <input type="number" id="inflacion-per" value="33.70" step="0.01">
+          </div>
+        </div>
+        <button class="calc-btn" onclick="calcSalarioReal()">📊 Calcular</button>
+
+        <div class="calc-results" id="sal-results">
+          <div class="calc-result-row"><span class="label">Salario en USD (inicial)</span><span class="value" id="r-usd-ini"></span></div>
+          <div class="calc-result-row"><span class="label">Salario en USD (final)</span><span class="value" id="r-usd-fin"></span></div>
+          <div class="calc-result-row"><span class="label">Aumento nominal del salario</span><span class="value" id="r-aum-nom"></span></div>
+          <div class="calc-result-row"><span class="label">Variación del tipo de cambio</span><span class="value" id="r-var-tc"></span></div>
+          <div class="calc-result-row"><span class="label">Variación salario en USD</span><span class="value" id="r-var-usd"></span></div>
+          <div class="calc-result-row"><span class="label">Salario real deflactado ($)</span><span class="value" id="r-sal-real"></span></div>
+          <div class="calc-result-row"><span class="label">Variación salario real</span><span class="value" id="r-var-real"></span></div>
+          <div class="calc-result-row"><span class="label">Inflación en USD</span><span class="value" id="r-inf-usd"></span></div>
+          <div class="calc-chart-wrap"><canvas id="chart-salario" height="260"></canvas></div>
+        </div>
+      </div>
+
+      <!-- ── Mini-calc: Tipo de Cambio Real ── -->
+      <div class="calc-box">
+        <h3>💱 Tipo de Cambio — Nominal vs Real</h3>
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label>TC Nominal ($/USD)</label>
+            <input type="number" id="tcr-nominal" value="1540" step="0.01">
+          </div>
+          <div class="calc-field">
+            <label>Inflación local (%)</label>
+            <input type="number" id="tcr-inf-local" value="33.70" step="0.01">
+          </div>
+          <div class="calc-field">
+            <label>Inflación extranjera (%)</label>
+            <input type="number" id="tcr-inf-ext" value="3.5" step="0.01">
+          </div>
+        </div>
+        <button class="calc-btn" onclick="calcTCReal()">Calcular</button>
+        <div class="calc-results" id="tcr-results">
+          <div class="calc-result-row"><span class="label">TC Nominal</span><span class="value" id="r-tcr-nom"></span></div>
+          <div class="calc-result-row"><span class="label">TC Real</span><span class="value" id="r-tcr-real"></span></div>
+          <div class="calc-result-row"><span class="label">Diferencia (Nominal − Real)</span><span class="value" id="r-tcr-diff"></span></div>
+          <div class="calc-result-row"><span class="label">Interpretación</span><span class="value" id="r-tcr-interp" style="font-size:.82rem;max-width:60%;text-align:right;"></span></div>
+          <div class="calc-chart-wrap"><canvas id="chart-tc" height="220"></canvas></div>
+        </div>
+      </div>
+
+      <!-- ── Mini-calc: Tasa de Interés ── -->
+      <div class="calc-box">
+        <h3>🏦 Tasa de Interés — Simple sobre Monto</h3>
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label>Monto ($)</label>
+            <input type="number" id="ti-monto" value="1000000" step="0.01">
+          </div>
+          <div class="calc-field">
+            <label>Tasa anual (%)</label>
+            <input type="number" id="ti-tasa" value="38" step="0.01">
+          </div>
+          <div class="calc-field">
+            <label>Plazo (meses)</label>
+            <input type="number" id="ti-plazo" value="12" step="1" min="1">
+          </div>
+          <div class="calc-field">
+            <label>Tipo</label>
+            <select id="ti-tipo">
+              <option value="pasiva">Pasiva (depósito/plazo fijo)</option>
+              <option value="activa">Activa (préstamo)</option>
+            </select>
+          </div>
+        </div>
+        <button class="calc-btn" onclick="calcTasaInteres()">Calcular</button>
+        <div class="calc-results" id="ti-results">
+          <div class="calc-result-row"><span class="label">Interés generado</span><span class="value" id="r-ti-interes"></span></div>
+          <div class="calc-result-row"><span class="label">Monto final</span><span class="value" id="r-ti-final"></span></div>
+          <div class="calc-result-row"><span class="label">Tasa proporcional del período</span><span class="value" id="r-ti-prop"></span></div>
+          <div class="calc-result-row"><span class="label">Tipo de tasa</span><span class="value" id="r-ti-tipo"></span></div>
+          <div class="calc-chart-wrap"><canvas id="chart-tasa" height="220"></canvas></div>
+        </div>
+      </div>
+
+      <!-- ── Mini-calc: Balanza Comercial ── -->
+      <div class="calc-box">
+        <h3>⚖️ Balanza Comercial</h3>
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label>Exportaciones (M USD)</label>
+            <input type="number" id="bc-exp" value="7500" step="1">
+          </div>
+          <div class="calc-field">
+            <label>Importaciones (M USD)</label>
+            <input type="number" id="bc-imp" value="6200" step="1">
+          </div>
+        </div>
+        <button class="calc-btn" onclick="calcBalanza()">Calcular</button>
+        <div class="calc-results" id="bc-results">
+          <div class="calc-result-row"><span class="label">Saldo comercial</span><span class="value" id="r-bc-saldo"></span></div>
+          <div class="calc-result-row"><span class="label">Resultado</span><span class="value" id="r-bc-tipo"></span></div>
+          <div class="calc-result-row"><span class="label">Ratio Expo/Impo</span><span class="value" id="r-bc-ratio"></span></div>
+          <div class="calc-chart-wrap"><canvas id="chart-balanza" height="220"></canvas></div>
+        </div>
+      </div>
+
+      <!-- ── Mini-calc: Deuda Pública ── -->
+      <div class="calc-box">
+        <h3>📊 Deuda Pública — Ratio Deuda/PBI</h3>
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label>Deuda total (M USD)</label>
+            <input type="number" id="dp-deuda" value="400000" step="1">
+          </div>
+          <div class="calc-field">
+            <label>PBI (M USD)</label>
+            <input type="number" id="dp-pbi" value="640000" step="1">
+          </div>
+        </div>
+        <button class="calc-btn" onclick="calcDeuda()">Calcular</button>
+        <div class="calc-results" id="dp-results">
+          <div class="calc-result-row"><span class="label">Ratio Deuda/PBI</span><span class="value" id="r-dp-ratio"></span></div>
+          <div class="calc-result-row"><span class="label">Evaluación</span><span class="value" id="r-dp-eval" style="font-size:.82rem;max-width:65%;text-align:right;"></span></div>
+          <div class="calc-chart-wrap"><canvas id="chart-deuda" height="220"></canvas></div>
+        </div>
+      </div>
+
+    </section>
+
   </main>
 </div>
 
@@ -527,6 +743,9 @@ body {
 <footer class="footer">
   <p>Joaquín De La Corte · <a href="https://joacodelacorte.netlify.app" target="_blank">joacodelacorte.netlify.app</a></p>
 </footer>
+
+<!-- ── Chart.js CDN ── -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 
 <!-- ── Script ── -->
 <script>
@@ -571,6 +790,195 @@ body {
   }, observerOpts);
   sections.forEach(s => observer.observe(s));
 })();
+</script>
+
+<!-- ── Calculadoras JS ── -->
+<script>
+const FMT = new Intl.NumberFormat('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const FMTPCT = v => (v >= 0 ? '+' : '') + v.toFixed(2) + '%';
+const chartInstances = {};
+
+function destroyChart(id) {
+  if (chartInstances[id]) { chartInstances[id].destroy(); delete chartInstances[id]; }
+}
+
+const CHART_DEFAULTS = {
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: {
+    legend: { labels: { color: '#94a3b8', font: { size: 12 } } },
+    tooltip: { backgroundColor: '#1e1e2e', titleColor: '#e2e8f0', bodyColor: '#cbd5e1', borderColor: 'rgba(255,255,255,.1)', borderWidth: 1 }
+  },
+  scales: {
+    x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,.05)' } },
+    y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,.05)' } }
+  }
+};
+
+function makeBarChart(canvasId, labels, datasets, opts = {}) {
+  destroyChart(canvasId);
+  const ctx = document.getElementById(canvasId).getContext('2d');
+  chartInstances[canvasId] = new Chart(ctx, {
+    type: 'bar',
+    data: { labels, datasets },
+    options: { ...CHART_DEFAULTS, ...opts }
+  });
+}
+
+/* ══ SALARIO REAL ══ */
+function calcSalarioReal() {
+  const si = +document.getElementById('sal-ini').value;
+  const tci = +document.getElementById('tc-ini').value;
+  const sf = +document.getElementById('sal-fin').value;
+  const tcf = +document.getElementById('tc-fin').value;
+  const inf = +document.getElementById('inflacion-per').value / 100;
+
+  const usdI = si / tci;
+  const usdF = sf / tcf;
+  const aumNom = (sf / si - 1) * 100;
+  const varTC = (tcf / tci - 1) * 100;
+  const varUSD = (usdF / usdI - 1) * 100;
+  const salReal = sf / (1 + inf);
+  const varReal = (salReal / si - 1) * 100;
+  const infUSD = ((1 + inf) / (1 + varTC / 100) - 1) * 100;
+
+  document.getElementById('r-usd-ini').textContent = 'USD ' + FMT.format(usdI);
+  document.getElementById('r-usd-fin').textContent = 'USD ' + FMT.format(usdF);
+  const aumEl = document.getElementById('r-aum-nom');
+  aumEl.textContent = FMTPCT(aumNom); aumEl.className = 'value ' + (aumNom >= 0 ? 'positive' : 'negative');
+  const vtcEl = document.getElementById('r-var-tc');
+  vtcEl.textContent = FMTPCT(varTC); vtcEl.className = 'value ' + (varTC >= 0 ? 'negative' : 'positive');
+  const vusdEl = document.getElementById('r-var-usd');
+  vusdEl.textContent = FMTPCT(varUSD); vusdEl.className = 'value ' + (varUSD >= 0 ? 'positive' : 'negative');
+  document.getElementById('r-sal-real').textContent = '$ ' + FMT.format(salReal);
+  const vrEl = document.getElementById('r-var-real');
+  vrEl.textContent = FMTPCT(varReal); vrEl.className = 'value ' + (varReal >= 0 ? 'positive' : 'negative');
+  const iuEl = document.getElementById('r-inf-usd');
+  iuEl.textContent = FMTPCT(infUSD); iuEl.className = 'value negative';
+
+  document.getElementById('sal-results').classList.add('show');
+
+  // Chart: barras comparativas
+  const scale = 1000;
+  makeBarChart('chart-salario',
+    ['Pesos (miles)', 'USD', 'Real deflactado (miles)'],
+    [
+      { label: 'Período inicial', data: [si / scale, usdI, si / scale], backgroundColor: 'rgba(59,130,246,.7)', borderColor: '#3b82f6', borderWidth: 1 },
+      { label: 'Período final', data: [sf / scale, usdF, salReal / scale], backgroundColor: 'rgba(20,184,166,.7)', borderColor: '#14b8a6', borderWidth: 1 }
+    ]
+  );
+}
+
+/* ══ TC REAL ══ */
+function calcTCReal() {
+  const nom = +document.getElementById('tcr-nominal').value;
+  const infL = +document.getElementById('tcr-inf-local').value / 100;
+  const infE = +document.getElementById('tcr-inf-ext').value / 100;
+  const real = nom * (1 + infE) / (1 + infL);
+  const diff = nom - real;
+
+  document.getElementById('r-tcr-nom').textContent = '$ ' + FMT.format(nom);
+  document.getElementById('r-tcr-real').textContent = '$ ' + FMT.format(real);
+  const dEl = document.getElementById('r-tcr-diff');
+  dEl.textContent = '$ ' + FMT.format(diff); dEl.className = 'value';
+  const interp = diff > 0 ? 'TC nominal > real → moneda local sobrevaluada en términos reales (atraso cambiario)' :
+                 diff < 0 ? 'TC nominal < real → moneda local subvaluada en términos reales' : 'Equilibrio nominal = real';
+  document.getElementById('r-tcr-interp').textContent = interp;
+  document.getElementById('tcr-results').classList.add('show');
+
+  makeBarChart('chart-tc', ['TC Nominal', 'TC Real'], [{
+    label: '$/USD',
+    data: [nom, real],
+    backgroundColor: ['rgba(59,130,246,.7)', 'rgba(239,68,68,.7)'],
+    borderColor: ['#3b82f6', '#ef4444'], borderWidth: 1
+  }]);
+}
+
+/* ══ TASA DE INTERÉS ══ */
+function calcTasaInteres() {
+  const m = +document.getElementById('ti-monto').value;
+  const t = +document.getElementById('ti-tasa').value / 100;
+  const p = +document.getElementById('ti-plazo').value;
+  const tipo = document.getElementById('ti-tipo').value;
+  const tProp = t * p / 12;
+  const interes = m * tProp;
+  const final = m + interes;
+
+  document.getElementById('r-ti-interes').textContent = '$ ' + FMT.format(interes);
+  document.getElementById('r-ti-final').textContent = '$ ' + FMT.format(final);
+  document.getElementById('r-ti-prop').textContent = (tProp * 100).toFixed(2) + '%';
+  document.getElementById('r-ti-tipo').textContent = tipo === 'pasiva' ? '📥 Pasiva (rendimiento)' : '📤 Activa (costo)';
+  document.getElementById('ti-results').classList.add('show');
+
+  makeBarChart('chart-tasa', ['Capital', 'Interés'], [{
+    label: '$',
+    data: [m, interes],
+    backgroundColor: ['rgba(139,92,246,.7)', 'rgba(20,184,166,.7)'],
+    borderColor: ['#8b5cf6', '#14b8a6'], borderWidth: 1
+  }]);
+}
+
+/* ══ BALANZA COMERCIAL ══ */
+function calcBalanza() {
+  const exp = +document.getElementById('bc-exp').value;
+  const imp = +document.getElementById('bc-imp').value;
+  const saldo = exp - imp;
+  const ratio = exp / imp;
+
+  const sEl = document.getElementById('r-bc-saldo');
+  sEl.textContent = 'M USD ' + FMT.format(saldo);
+  sEl.className = 'value ' + (saldo >= 0 ? 'positive' : 'negative');
+  const tEl = document.getElementById('r-bc-tipo');
+  tEl.textContent = saldo > 0 ? '✅ Superávit comercial' : saldo < 0 ? '🔻 Déficit comercial' : '⚖️ Equilibrio';
+  tEl.className = 'value ' + (saldo >= 0 ? 'positive' : 'negative');
+  document.getElementById('r-bc-ratio').textContent = ratio.toFixed(3);
+  document.getElementById('bc-results').classList.add('show');
+
+  makeBarChart('chart-balanza', ['Exportaciones', 'Importaciones', 'Saldo'], [{
+    label: 'M USD',
+    data: [exp, imp, saldo],
+    backgroundColor: ['rgba(34,197,94,.7)', 'rgba(239,68,68,.7)', saldo >= 0 ? 'rgba(20,184,166,.7)' : 'rgba(248,113,113,.7)'],
+    borderColor: ['#22c55e', '#ef4444', saldo >= 0 ? '#14b8a6' : '#f87171'], borderWidth: 1
+  }]);
+}
+
+/* ══ DEUDA PÚBLICA ══ */
+function calcDeuda() {
+  const d = +document.getElementById('dp-deuda').value;
+  const pbi = +document.getElementById('dp-pbi').value;
+  const ratio = (d / pbi) * 100;
+
+  document.getElementById('r-dp-ratio').textContent = ratio.toFixed(1) + '% del PBI';
+  const evalEl = document.getElementById('r-dp-eval');
+  let evalText, evalClass;
+  if (ratio < 40) { evalText = 'Nivel bajo — margen fiscal amplio'; evalClass = 'positive'; }
+  else if (ratio < 60) { evalText = 'Nivel moderado — atención a la dinámica'; evalClass = ''; }
+  else if (ratio < 90) { evalText = 'Nivel elevado — riesgo de sostenibilidad'; evalClass = 'negative'; }
+  else { evalText = 'Nivel crítico — alta vulnerabilidad fiscal'; evalClass = 'negative'; }
+  evalEl.textContent = evalText; evalEl.className = 'value ' + evalClass;
+  document.getElementById('dp-results').classList.add('show');
+
+  // Doughnut chart deuda vs resto PBI
+  destroyChart('chart-deuda');
+  const ctx = document.getElementById('chart-deuda').getContext('2d');
+  chartInstances['chart-deuda'] = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Deuda', 'Resto del PBI'],
+      datasets: [{ data: [d, Math.max(0, pbi - d)], backgroundColor: ['rgba(236,72,153,.7)', 'rgba(100,116,139,.4)'], borderColor: ['#ec4899', '#475569'], borderWidth: 1 }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { labels: { color: '#94a3b8' } },
+        tooltip: { backgroundColor: '#1e1e2e', titleColor: '#e2e8f0', bodyColor: '#cbd5e1' }
+      }
+    }
+  });
+}
+
+// Auto-calculate on load with example data
+document.addEventListener('DOMContentLoaded', () => { calcSalarioReal(); });
 </script>
 </body>
 </html>

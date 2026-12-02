@@ -268,6 +268,73 @@ body { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; b
       </div>
       <div class="card" style="--accent:#8b5cf6"><h3>Definición</h3><p>Es el precio del dinero: lo que los prestatarios pagan por el uso temporal de fondos.</p><p>Tiene dos componentes: <strong>compensación por inflación</strong> + <strong>retorno real</strong> (cubre el riesgo de insolvencia y la pérdida de liquidez).</p></div>
       <div class="card" style="--accent:#8b5cf6"><h3>Tipos de tasa</h3><ul><li><strong>Tasa pasiva:</strong> la que pagan las instituciones sobre depósitos (ej. plazo fijo).</li><li><strong>Tasa activa:</strong> la que se cobra sobre préstamos.</li></ul><p style="margin-top:.5rem;">A mayor plazo → mayor interés (más riesgo). La tasa activa siempre es mayor que la tasa pasiva.</p></div>
+      <div class="card" style="--accent:#8b5cf6">
+        <h3>📋 Cuadro Comparativo: Tipos de Tasa de Interés</h3>
+        <div style="overflow-x:auto;">
+          <table class="comparison-table">
+            <thead>
+              <tr><th>Tasa</th><th>Qué es</th><th>Fórmula / Cálculo</th><th>Diferencia clave</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>TNA</strong><br><span style="font-size:.78rem;color:#64748b;">(Tasa Nominal Anual)</span></td>
+                <td>Tasa de interés anualizada <strong>sin</strong> considerar el efecto de la capitalización (interés compuesto) dentro del año.</td>
+                <td style="font-family:'Inter',monospace;font-size:.82rem;">TNA = tasa periódica × n° de períodos en el año</td>
+                <td>Es la que suele publicitarse porque «parece» más baja. No refleja el costo/rendimiento real si hay capitalización más frecuente que anual.</td>
+              </tr>
+              <tr>
+                <td><strong>TEA</strong><br><span style="font-size:.78rem;color:#64748b;">(Tasa Efectiva Anual)</span></td>
+                <td>Tasa anual que <strong>sí</strong> considera la capitalización de intereses dentro del año (interés sobre interés).</td>
+                <td style="font-family:'Inter',monospace;font-size:.82rem;">TEA = (1 + TNA/n)<sup>n</sup> − 1<br><span style="color:#64748b;">n = capitalizaciones/año</span></td>
+                <td>Siempre TEA ≥ TNA (iguales solo si capitaliza 1 vez al año). A mayor frecuencia de capitalización, mayor diferencia.</td>
+              </tr>
+              <tr>
+                <td><strong>TIR</strong><br><span style="font-size:.78rem;color:#64748b;">(Tasa Interna de Retorno)</span></td>
+                <td>Tasa que iguala el valor presente de los flujos de fondos futuros con la inversión inicial. Mide la rentabilidad real considerando <strong>todos</strong> los flujos.</td>
+                <td style="font-family:'Inter',monospace;font-size:.82rem;">VAN = Σ [Flujo<sub>t</sub> / (1+TIR)<sup>t</sup>] = 0<br><span style="color:#64748b;">(se resuelve iterativamente)</span></td>
+                <td>Es la métrica más completa porque incorpora el timing exacto de cada flujo, no solo la tasa nominal.</td>
+              </tr>
+              <tr>
+                <td><strong>CFT</strong><br><span style="font-size:.78rem;color:#64748b;">(Costo Financiero Total)</span></td>
+                <td>Costo total de un crédito incluyendo <strong>todos</strong> los conceptos: intereses + gastos administrativos + seguros + IVA + comisiones. Obligatorio informarlo en Argentina (BCRA).</td>
+                <td style="font-family:'Inter',monospace;font-size:.82rem;">CFT = TEA del total de pagos (capital + todos los cargos), anualizado</td>
+                <td>Es la tasa <strong>más alta</strong> y más representativa del costo real para el tomador — siempre CFT ≥ TEA ≥ TNA.</td>
+              </tr>
+              <tr>
+                <td><strong>Tasa Activa</strong></td>
+                <td>La que cobran los bancos cuando <strong>prestan</strong> dinero (préstamos, tarjetas).</td>
+                <td style="font-family:'Inter',monospace;font-size:.82rem;">Fijada por la entidad según plazo, riesgo y producto</td>
+                <td>Siempre mayor que la tasa pasiva (la diferencia = spread bancario).</td>
+              </tr>
+              <tr>
+                <td><strong>Tasa Pasiva</strong></td>
+                <td>La que pagan los bancos cuando <strong>toman</strong> dinero (plazos fijos, cajas de ahorro).</td>
+                <td style="font-family:'Inter',monospace;font-size:.82rem;">Fijada por la entidad / referenciada a tasas de política monetaria</td>
+                <td>Siempre menor que la tasa activa.</td>
+              </tr>
+              <tr>
+                <td><strong>Tasa Real</strong></td>
+                <td>Tasa de interés neta de inflación — mide la ganancia/pérdida real del poder de compra.</td>
+                <td style="font-family:'Inter',monospace;font-size:.82rem;">Tasa Real ≈ ((1 + Tasa Nominal) / (1 + Inflación)) − 1</td>
+                <td>Puede ser <strong>negativa</strong> si la inflación supera a la tasa nominal (pérdida de poder adquisitivo aunque el nominal sea positivo).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="highlight-card" style="--accent:#8b5cf6;margin-top:1rem;">
+          <div class="label">Orden típico de magnitud (de menor a mayor)</div>
+          <p style="font-size:.9rem;color:#475569;font-weight:600;">TNA &lt; TEA &lt; CFT</p>
+          <p style="font-size:.82rem;color:#64748b;margin-top:.25rem;">Para un mismo crédito, porque cada una suma un componente más: capitalización, luego gastos/seguros/IVA.</p>
+        </div>
+        <div class="highlight-card" style="--accent:#8b5cf6;margin-top:.75rem;">
+          <div class="label">Ejemplo rápido</div>
+          <p style="font-size:.9rem;color:#475569;">Si un préstamo tiene <strong>TNA = 60%</strong> con capitalización mensual (n=12):</p>
+          <ul style="padding-left:1.25rem;margin-top:.35rem;">
+            <li style="font-size:.88rem;color:#475569;"><strong>TEA</strong> = (1 + 0,60/12)<sup>12</sup> − 1 ≈ <strong style="color:#8b5cf6;">79,6%</strong></li>
+            <li style="font-size:.88rem;color:#475569;">Si además tiene gastos y seguros, el <strong>CFT</strong> publicado podría ser ~<strong style="color:#8b5cf6;">95–110%</strong> anual.</li>
+          </ul>
+        </div>
+      </div>
     </section>
     <section class="section" id="balanza-comercial">
       <div class="section-header" style="--section-color:#f59e0b;--section-bg:rgba(245,158,11,.06);">

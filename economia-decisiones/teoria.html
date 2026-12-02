@@ -4,16 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Economía para la Toma de Decisiones — 7 Variables Fundamentales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
-body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.7; min-height: 100vh; }
+body { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.7; min-height: 100vh; }
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-track { background: #f1f5f9; }
 ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: #64748b; }
 .header { position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 1.5rem; height: 60px; background: rgba(255,255,255,.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0,0,0,.08); box-shadow: 0 1px 3px rgba(0,0,0,.06); }
-.header-brand { font-weight: 700; font-size: 1.05rem; color: #0d9488; text-decoration: none; letter-spacing: .3px; }
+.header-brand { font-weight: 700; font-size: 1.05rem; color: #0d9488; text-decoration: none; letter-spacing: .3px; transition: color .2s; }
 .header-brand:hover { color: #0f766e; }
 .header-back { font-size: .9rem; color: #64748b; text-decoration: none; transition: color .2s; }
 .header-back:hover { color: #1e293b; }
@@ -24,25 +27,37 @@ body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background
 .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 .layout { display: flex; min-height: calc(100vh - 60px); }
 .sidebar { position: sticky; top: 60px; align-self: flex-start; width: 270px; min-width: 270px; height: calc(100vh - 60px); overflow-y: auto; padding: 1.5rem 1rem; background: #ffffff; border-right: 1px solid rgba(0,0,0,.08); }
-.sidebar-title { font-size: .7rem; text-transform: uppercase; letter-spacing: 1.5px; color: #64748b; margin-bottom: 1rem; padding-left: .75rem; }
+.sidebar-title { font-size: .7rem; text-transform: uppercase; letter-spacing: 1.5px; color: #64748b; margin-bottom: 1rem; padding-left: .75rem; font-weight: 600; }
 .sidebar-nav { list-style: none; }
 .sidebar-nav li { margin-bottom: 2px; }
-.sidebar-nav a { display: flex; align-items: center; gap: .6rem; padding: .6rem .75rem; border-radius: 8px; color: #475569; text-decoration: none; font-size: .88rem; transition: background .2s, color .2s; }
+.sidebar-nav a { display: flex; align-items: center; gap: .6rem; padding: .6rem .75rem; border-radius: 8px; color: #475569; text-decoration: none; font-size: .88rem; transition: all .25s ease; border-left: 3px solid transparent; }
 .sidebar-nav a:hover { background: rgba(0,0,0,.04); color: #1e293b; }
 .sidebar-nav a.active { background: rgba(13,148,136,.1); color: #0d9488; font-weight: 600; }
+.sidebar-nav a[href="#nube-palabras"]:hover, .sidebar-nav a[href="#nube-palabras"].active { border-left-color: #0d9488; color: #0d9488; }
+.sidebar-nav a[href="#tipo-de-cambio"]:hover, .sidebar-nav a[href="#tipo-de-cambio"].active { border-left-color: #3b82f6; color: #3b82f6; background: rgba(59,130,246,.08); }
+.sidebar-nav a[href="#inflacion"]:hover, .sidebar-nav a[href="#inflacion"].active { border-left-color: #ef4444; color: #ef4444; background: rgba(239,68,68,.08); }
+.sidebar-nav a[href="#tasa-de-interes"]:hover, .sidebar-nav a[href="#tasa-de-interes"].active { border-left-color: #8b5cf6; color: #8b5cf6; background: rgba(139,92,246,.08); }
+.sidebar-nav a[href="#balanza-comercial"]:hover, .sidebar-nav a[href="#balanza-comercial"].active { border-left-color: #f59e0b; color: #f59e0b; background: rgba(245,158,11,.08); }
+.sidebar-nav a[href="#balanza-de-pagos"]:hover, .sidebar-nav a[href="#balanza-de-pagos"].active { border-left-color: #06b6d4; color: #06b6d4; background: rgba(6,182,212,.08); }
+.sidebar-nav a[href="#situacion-fiscal"]:hover, .sidebar-nav a[href="#situacion-fiscal"].active { border-left-color: #10b981; color: #10b981; background: rgba(16,185,129,.08); }
+.sidebar-nav a[href="#deuda-publica"]:hover, .sidebar-nav a[href="#deuda-publica"].active { border-left-color: #ec4899; color: #ec4899; background: rgba(236,72,153,.08); }
+.sidebar-nav a[href="#calculadoras"]:hover, .sidebar-nav a[href="#calculadoras"].active { border-left-color: #0d9488; color: #0d9488; }
+.sidebar-nav a[href="#simulador"]:hover, .sidebar-nav a[href="#simulador"].active { border-left-color: #0d9488; color: #0d9488; }
+.sidebar-nav a[href="#quiz"]:hover, .sidebar-nav a[href="#quiz"].active { border-left-color: #0d9488; color: #0d9488; }
 .sidebar-nav .nav-icon { font-size: 1.1rem; width: 1.4rem; text-align: center; }
 .sidebar-overlay { display: none; position: fixed; inset: 0; z-index: 49; background: rgba(0,0,0,.3); backdrop-filter: blur(4px); }
-.main { flex: 1; min-width: 0; padding: 2.5rem 2.5rem 4rem; max-width: 900px; margin: 0 auto; }
-.hero { margin-bottom: 3rem; }
-.hero h1 { font-size: 2rem; font-weight: 800; color: #0f172a; line-height: 1.25; margin-bottom: .5rem; }
-.hero .subtitle { font-size: 1.05rem; color: #475569; }
-.section { margin-bottom: 3.5rem; opacity: 0; transform: translateY(30px); transition: opacity .6s ease, transform .6s ease; }
+.main { flex: 1; min-width: 0; padding: 2.5rem 2.5rem 4rem; max-width: 920px; margin: 0 auto; }
+.hero { margin-bottom: 3rem; padding: 2.5rem 2rem; background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 50%, #ecfeff 100%); border-radius: 16px; border: 1px solid rgba(13,148,136,.1); }
+.hero h1 { font-size: 2.4rem; font-weight: 900; color: #0f172a; line-height: 1.2; margin-bottom: .6rem; letter-spacing: -.02em; }
+.hero .subtitle { font-size: 1.1rem; color: #475569; font-weight: 400; }
+.section { margin-bottom: 4rem; opacity: 0; transform: translateY(30px); transition: opacity .6s ease, transform .6s ease; }
 .section.visible { opacity: 1; transform: translateY(0); }
-.section-header { display: flex; align-items: center; gap: .6rem; margin-bottom: 1.25rem; padding-bottom: .75rem; border-bottom: 1px solid rgba(0,0,0,.08); }
+.section-header { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.5rem; padding: .75rem 1rem; border-radius: 10px; background: var(--section-bg, rgba(13,148,136,.06)); border-left: 4px solid var(--section-color, #0d9488); }
+.section-badge { font-size: .7rem; font-weight: 800; color: var(--section-color, #0d9488); background: var(--section-bg, rgba(13,148,136,.1)); border-radius: 6px; padding: .15rem .45rem; letter-spacing: .5px; min-width: 1.6rem; text-align: center; }
 .section-icon { font-size: 1.5rem; }
 .section-title { font-size: 1.4rem; font-weight: 700; color: #0f172a; }
-.card { background: #ffffff; border: 1px solid rgba(0,0,0,.08); border-left: 3px solid var(--accent, #0d9488); border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 1rem; transition: transform .3s ease, box-shadow .3s ease; }
-.card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,.08); }
+.card { background: #ffffff; border: 1px solid rgba(0,0,0,.07); border-top: 3px solid var(--accent, #0d9488); border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; transition: all .3s ease; box-shadow: 0 2px 8px rgba(0,0,0,.04); }
+.card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,.1); }
 .card h3 { font-size: 1rem; font-weight: 700; color: #0f172a; margin-bottom: .5rem; }
 .card p, .card li { color: #475569; font-size: .92rem; }
 .card ul { padding-left: 1.25rem; margin-top: .4rem; }
@@ -52,30 +67,38 @@ body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background
 .comparison-table th { text-align: left; padding: .6rem .8rem; background: #f1f5f9; color: #0d9488; border-bottom: 1px solid rgba(0,0,0,.1); font-weight: 600; }
 .comparison-table td { padding: .6rem .8rem; color: #475569; border-bottom: 1px solid rgba(0,0,0,.06); vertical-align: top; }
 .comparison-table tr:last-child td { border-bottom: none; }
-.highlight-card { background: #f1f5f9; border: 1px solid rgba(0,0,0,.06); border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: .75rem; }
+.comparison-table tbody tr:nth-child(even) { background: #f8fafc; }
+.comparison-table tbody tr:nth-child(odd) { background: #ffffff; }
+.highlight-card { background: #f1f5f9; border: 1px solid rgba(0,0,0,.06); border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: .75rem; transition: all .25s ease; }
+.highlight-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,.06); }
 .highlight-card .label { font-size: .75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--accent, #0d9488); font-weight: 700; margin-bottom: .3rem; }
-.sub-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: .75rem; margin-top: .75rem; }
-.sub-card { background: #f1f5f9; border: 1px solid rgba(0,0,0,.06); border-radius: 8px; padding: 1rem 1.15rem; transition: transform .3s ease, box-shadow .3s ease; }
-.sub-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+.sub-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; margin-top: .75rem; }
+.sub-card { background: #f8fafc; border: 1px solid rgba(0,0,0,.06); border-radius: 10px; padding: 1rem 1.15rem; transition: all .3s ease; }
+.sub-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.08); background: #ffffff; }
 .sub-card h4 { font-size: .9rem; font-weight: 700; color: #0f172a; margin-bottom: .35rem; }
 .sub-card p { font-size: .85rem; color: #475569; }
 .struct-cards { display: flex; flex-direction: column; gap: .75rem; margin-top: .75rem; }
-.struct-card { background: #f1f5f9; border: 1px solid rgba(0,0,0,.06); border-left: 3px solid var(--accent, #0d9488); border-radius: 8px; padding: 1rem 1.15rem; }
+.struct-card { background: #f8fafc; border: 1px solid rgba(0,0,0,.06); border-left: 3px solid var(--accent, #0d9488); border-radius: 10px; padding: 1rem 1.15rem; transition: all .25s ease; }
+.struct-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,.06); background: #ffffff; }
 .struct-card h4 { font-size: .92rem; font-weight: 700; color: #0f172a; margin-bottom: .3rem; }
 .struct-card p, .struct-card li { font-size: .85rem; color: #475569; }
 .struct-card ul { padding-left: 1.15rem; margin-top: .3rem; }
+.wordcloud-section { margin-bottom: 4rem; }
+.wordcloud-wrap { background: #ffffff; border: 1px solid rgba(0,0,0,.07); border-radius: 14px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,.04); }
+#wordcloud-canvas { width: 100%; height: 320px; display: block; }
 .footer { text-align: center; padding: 2rem 1rem; color: #94a3b8; font-size: .82rem; border-top: 1px solid rgba(0,0,0,.08); }
 .footer a { color: #0d9488; text-decoration: none; }
 .footer a:hover { text-decoration: underline; }
-.calc-box { background: #ffffff; border: 1px solid rgba(0,0,0,.08); border-radius: 12px; padding: 1.5rem; margin-top: 1.25rem; }
+.calc-box { background: #ffffff; border: 1px solid rgba(0,0,0,.07); border-radius: 12px; padding: 1.5rem; margin-top: 1.25rem; box-shadow: 0 2px 8px rgba(0,0,0,.04); transition: all .3s ease; }
+.calc-box:hover { box-shadow: 0 8px 24px rgba(0,0,0,.08); }
 .calc-box h3 { font-size: 1.05rem; font-weight: 700; color: #0d9488; margin-bottom: 1rem; display: flex; align-items: center; gap: .5rem; }
 .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .75rem; margin-bottom: 1rem; }
-.calc-field label { display: block; font-size: .78rem; color: #64748b; margin-bottom: .25rem; text-transform: uppercase; letter-spacing: .5px; }
-.calc-field input, .calc-field select { width: 100%; padding: .55rem .75rem; background: #ffffff; color: #1e293b; border: 1px solid #cbd5e1; border-radius: 8px; font-size: .92rem; outline: none; transition: border-color .2s, box-shadow .2s; }
+.calc-field label { display: block; font-size: .78rem; color: #64748b; margin-bottom: .25rem; text-transform: uppercase; letter-spacing: .5px; font-weight: 500; }
+.calc-field input, .calc-field select { width: 100%; padding: .55rem .75rem; background: #ffffff; color: #1e293b; border: 1px solid #cbd5e1; border-radius: 8px; font-size: .92rem; font-family: 'Inter', sans-serif; outline: none; transition: border-color .2s, box-shadow .2s; }
 .calc-field input:focus, .calc-field select:focus { border-color: #0d9488; box-shadow: 0 0 0 3px rgba(13,148,136,.12); }
 .calc-field input::placeholder { color: #94a3b8; }
-.calc-btn, .quiz-btn { display: inline-flex; align-items: center; gap: .4rem; padding: .6rem 1.4rem; background: #0d9488; color: #ffffff; border: none; border-radius: 8px; font-weight: 700; font-size: .88rem; cursor: pointer; transition: background .2s, transform .1s; }
-.calc-btn:hover, .quiz-btn:hover { background: #0f766e; }
+.calc-btn, .quiz-btn { display: inline-flex; align-items: center; gap: .4rem; padding: .6rem 1.4rem; background: #0d9488; color: #ffffff; border: none; border-radius: 8px; font-weight: 700; font-size: .88rem; font-family: 'Inter', sans-serif; cursor: pointer; transition: all .2s ease; }
+.calc-btn:hover, .quiz-btn:hover { background: #0f766e; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(13,148,136,.3); }
 .calc-btn:active, .quiz-btn:active { transform: scale(.97); }
 .calc-results { display: none; margin-top: 1rem; padding: 1rem 1.25rem; background: #f8fafc; border-radius: 10px; border: 1px solid rgba(0,0,0,.08); }
 .calc-results.show { display: block; }
@@ -87,16 +110,44 @@ body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background
 .calc-result-row .value.negative { color: #dc2626; }
 .calc-chart-wrap { margin-top: 1rem; max-height: 320px; position: relative; }
 .calc-chart-wrap canvas { width: 100% !important; }
-.calc-featured { background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%); border: 1px solid rgba(13,148,136,.2); border-radius: 14px; padding: 1.75rem; margin-bottom: 1.5rem; }
+.calc-featured { background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%); border: 1px solid rgba(13,148,136,.2); border-radius: 14px; padding: 1.75rem; margin-bottom: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,.04); }
 .calc-featured h3 { font-size: 1.15rem; color: #0f766e; margin-bottom: .3rem; }
 .calc-featured .calc-subtitle { font-size: .88rem; color: #64748b; margin-bottom: 1.25rem; }
+.sim-container { background: #ffffff; border: 1px solid rgba(0,0,0,.07); border-radius: 14px; padding: 1.75rem; box-shadow: 0 2px 8px rgba(0,0,0,.04); }
+.sim-subtitle { font-size: .92rem; color: #64748b; margin-bottom: 1.5rem; line-height: 1.6; }
+.sim-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem; }
+.sim-slider-group { background: #f8fafc; border-radius: 10px; padding: 1rem 1.15rem; border: 1px solid rgba(0,0,0,.05); }
+.sim-slider-label { display: flex; justify-content: space-between; align-items: center; margin-bottom: .5rem; }
+.sim-slider-label span:first-child { font-size: .82rem; font-weight: 600; color: #334155; text-transform: uppercase; letter-spacing: .3px; }
+.sim-slider-value { font-size: .95rem; font-weight: 700; color: #0d9488; background: rgba(13,148,136,.1); padding: .15rem .5rem; border-radius: 6px; font-variant-numeric: tabular-nums; }
+.sim-slider { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; background: #e2e8f0; border-radius: 3px; outline: none; transition: background .2s; }
+.sim-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; background: #0d9488; border-radius: 50%; cursor: pointer; box-shadow: 0 2px 6px rgba(13,148,136,.4); transition: transform .15s; }
+.sim-slider::-webkit-slider-thumb:hover { transform: scale(1.2); }
+.sim-slider::-moz-range-thumb { width: 18px; height: 18px; background: #0d9488; border-radius: 50%; cursor: pointer; border: none; box-shadow: 0 2px 6px rgba(13,148,136,.4); }
+.sim-outputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+.sim-metric { background: #f8fafc; border-radius: 10px; padding: 1rem; text-align: center; border: 1px solid rgba(0,0,0,.05); transition: all .3s ease; }
+.sim-metric-label { font-size: .72rem; text-transform: uppercase; letter-spacing: .8px; color: #64748b; font-weight: 600; margin-bottom: .35rem; }
+.sim-metric-value { font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; transition: color .3s; }
+.sim-metric-value.positive { color: #059669; }
+.sim-metric-value.negative { color: #dc2626; }
+.sim-metric-value.neutral { color: #475569; }
+.sim-charts { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.5rem; }
+.sim-chart-box { background: #f8fafc; border-radius: 10px; padding: 1rem; border: 1px solid rgba(0,0,0,.05); }
+.sim-chart-box canvas { width: 100% !important; max-height: 280px; }
+.sim-presets { display: flex; gap: .75rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.sim-preset-btn { padding: .55rem 1.1rem; border-radius: 8px; border: 2px solid #e2e8f0; background: #ffffff; font-size: .82rem; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; transition: all .2s ease; color: #334155; }
+.sim-preset-btn:hover { border-color: #0d9488; color: #0d9488; background: #f0fdfa; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(13,148,136,.15); }
+.sim-preset-btn:active { transform: scale(.97); }
+.sim-interpretation { background: linear-gradient(135deg, #f0fdfa 0%, #ecfeff 100%); border: 1px solid rgba(13,148,136,.15); border-radius: 10px; padding: 1rem 1.25rem; }
+.sim-interpretation h4 { font-size: .85rem; font-weight: 700; color: #0f766e; margin-bottom: .4rem; text-transform: uppercase; letter-spacing: .5px; }
+.sim-interpretation p { font-size: .88rem; color: #475569; line-height: 1.6; }
 .quiz-section .section-intro { font-size: .95rem; color: #475569; margin-bottom: 1.5rem; }
-.quiz-card { background: #ffffff; border: 1px solid rgba(0,0,0,.08); border-radius: 10px; padding: 1.5rem; margin-bottom: 1.25rem; transition: box-shadow .3s ease; }
-.quiz-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,.06); }
+.quiz-card { background: #ffffff; border: 1px solid rgba(0,0,0,.07); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.25rem; transition: all .3s ease; box-shadow: 0 2px 8px rgba(0,0,0,.04); }
+.quiz-card:hover { box-shadow: 0 6px 20px rgba(0,0,0,.08); }
 .quiz-card-number { display: block; font-size: .75rem; font-weight: 600; color: #0d9488; text-transform: uppercase; letter-spacing: .5px; margin-bottom: .5rem; }
 .quiz-question { font-size: .95rem; font-weight: 600; color: #0f172a; margin-bottom: 1rem; }
 .quiz-options { display: flex; flex-direction: column; gap: .5rem; }
-.quiz-option { display: flex; align-items: center; gap: .75rem; padding: .7rem 1rem; background: #ffffff; border: 2px solid #e2e8f0; border-radius: 8px; cursor: pointer; font-size: .88rem; color: #1e293b; transition: border-color .2s, background .2s, transform .15s; user-select: none; text-align: left; font-family: inherit; width: 100%; }
+.quiz-option { display: flex; align-items: center; gap: .75rem; padding: .7rem 1rem; background: #ffffff; border: 2px solid #e2e8f0; border-radius: 8px; cursor: pointer; font-size: .88rem; color: #1e293b; transition: all .2s ease; user-select: none; text-align: left; font-family: 'Inter', sans-serif; width: 100%; }
 .quiz-option:hover { border-color: #0d9488; background: #f0fdfa; transform: translateX(4px); }
 .quiz-option.selected { border-color: #0d9488; background: #f0fdfa; }
 .quiz-option.correct { border-color: #059669; background: #ecfdf5; }
@@ -117,7 +168,8 @@ body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background
   .sidebar.open { left: 0; }
   .sidebar-overlay.show { display: block; }
   .main { padding: 1.5rem 1.25rem 3rem; }
-  .hero h1 { font-size: 1.5rem; }
+  .hero { padding: 1.5rem 1.25rem; }
+  .hero h1 { font-size: 1.6rem; }
   .sub-cards { grid-template-columns: 1fr; }
   .comparison-table { font-size: .8rem; }
   .comparison-table th, .comparison-table td { padding: .45rem .5rem; }
@@ -126,6 +178,10 @@ body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background
   .quiz-card { padding: 1.25rem; }
   .quiz-score-card { padding: 1.5rem; }
   .quiz-score-number { font-size: 2.25rem; }
+  .sim-charts { grid-template-columns: 1fr; }
+  .sim-controls { grid-template-columns: 1fr; }
+  .sim-outputs { grid-template-columns: 1fr 1fr; }
+  .sim-presets { flex-direction: column; }
 }
 </style>
 </head>
@@ -140,8 +196,9 @@ body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background
 <div class="layout">
   <div class="sidebar-overlay" id="sidebarOverlay"></div>
   <aside class="sidebar" id="sidebar">
-    <div class="sidebar-title">Variables</div>
+    <div class="sidebar-title">Contenido</div>
     <ul class="sidebar-nav" id="sidebarNav">
+      <li><a href="#nube-palabras"><span class="nav-icon">☁️</span>Nube de Palabras</a></li>
       <li><a href="#tipo-de-cambio"><span class="nav-icon">💱</span>Tipo de Cambio</a></li>
       <li><a href="#inflacion"><span class="nav-icon">📈</span>Inflación</a></li>
       <li><a href="#tasa-de-interes"><span class="nav-icon">🏦</span>Tasa de Interés</a></li>
@@ -152,6 +209,7 @@ body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background
       <li style="margin-top:.75rem;border-top:1px solid rgba(0,0,0,.08);padding-top:.75rem;">
         <a href="#calculadoras"><span class="nav-icon">🧮</span>Calculadoras</a>
       </li>
+      <li><a href="#simulador"><span class="nav-icon">🎛️</span>Simulador</a></li>
       <li><a href="#quiz"><span class="nav-icon">✅</span>Quiz</a></li>
     </ul>
   </aside>
@@ -160,56 +218,129 @@ body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background
       <h1>Economía para la Toma de Decisiones</h1>
       <p class="subtitle">Análisis de las variables macroeconómicas clave para la toma de decisiones.</p>
     </div>
+    <section class="section wordcloud-section" id="nube-palabras">
+      <div class="section-header" style="--section-color:#0d9488;--section-bg:rgba(13,148,136,.06);">
+        <span class="section-badge">☁️</span>
+        <span class="section-icon">📚</span>
+        <h2 class="section-title">Nube de Conceptos Económicos</h2>
+      </div>
+      <div class="wordcloud-wrap">
+        <canvas id="wordcloud-canvas"></canvas>
+      </div>
+    </section>
     <section class="section" id="tipo-de-cambio">
-      <div class="section-header"><span class="section-icon">💱</span><h2 class="section-title">Tipo de Cambio</h2></div>
+      <div class="section-header" style="--section-color:#3b82f6;--section-bg:rgba(59,130,246,.06);">
+        <span class="section-badge">01</span><span class="section-icon">💱</span><h2 class="section-title">Tipo de Cambio</h2>
+      </div>
       <div class="card" style="--accent:#3b82f6"><h3>Definición</h3><p>El tipo de cambio es el precio de una moneda en términos de otra. Es una de las variables más relevantes para las decisiones económicas de empresas e individuos.</p></div>
       <div class="card" style="--accent:#3b82f6"><h3>Tipo de Cambio Nominal</h3><p>Es el precio de la moneda doméstica expresado en unidades de moneda extranjera.</p><ul><li><strong>Apreciación:</strong> la moneda local puede comprar más unidades de moneda extranjera.</li><li><strong>Depreciación:</strong> la moneda local puede comprar menos unidades de moneda extranjera.</li></ul></div>
       <div class="card" style="--accent:#3b82f6"><h3>Tipo de Cambio Real</h3><p>Tiene en cuenta los niveles de precios domésticos y extranjeros. Cuantifica el precio de una canasta de bienes en un país en relación con la misma canasta en otro país.</p><p>Es el indicador más preciso del poder adquisitivo relativo entre dos economías.</p></div>
     </section>
     <section class="section" id="inflacion">
-      <div class="section-header"><span class="section-icon">📈</span><h2 class="section-title">Inflación</h2></div>
+      <div class="section-header" style="--section-color:#ef4444;--section-bg:rgba(239,68,68,.06);">
+        <span class="section-badge">02</span><span class="section-icon">📈</span><h2 class="section-title">Inflación</h2>
+      </div>
       <div class="card" style="--accent:#ef4444"><h3>Definición</h3><p>Aumento generalizado y sostenido de los precios durante un período. Refleja la pérdida de poder adquisitivo de la moneda. Se mide utilizando índices de precios (canasta ponderada de bienes y servicios).</p></div>
       <div class="card" style="--accent:#ef4444"><h3>Causas (visión ortodoxa)</h3><div class="sub-cards"><div class="sub-card"><h4>Por demanda</h4><p>La demanda excede la capacidad de producción e importación → los precios suben.</p></div><div class="sub-card"><h4>Por costos</h4><p>Suben los precios de las materias primas → los productores trasladan los costos al consumidor.</p></div><div class="sub-card"><h4>Autoconstruida</h4><p>Aumentos futuros anticipados → ajuste gradual preventivo de precios.</p></div><div class="sub-card"><h4>Por expectativas</h4><p>Circular: los agentes suben precios para contrarrestar la inflación esperada.</p></div></div><p style="margin-top:.75rem;font-size:.88rem;color:#64748b;">Además, economías concentradas con pocos proveedores generan fijadores de precios sin competencia.</p></div>
       <div class="card" style="--accent:#ef4444"><h3>Clasificación por magnitud</h3><table class="comparison-table"><thead><tr><th>Tipo</th><th>Características</th></tr></thead><tbody><tr><td><strong>Moderada</strong></td><td>Aumento lento de precios. La gente confía en la moneda. Se firman contratos a largo plazo.</td></tr><tr><td><strong>Galopante</strong></td><td>30–240% anual. Contratos indexados a precios o moneda extranjera. La gente minimiza la tenencia de efectivo.</td></tr><tr><td><strong>Hiperinflación</strong></td><td>50% mensual (~13.000% anual). Crisis severa, ajustes salariales diarios. Causada por emisión monetaria descontrolada.</td></tr></tbody></table></div>
       <div class="card" style="--accent:#ef4444"><h3>¿Cómo frenarla?</h3><p>Los Bancos Centrales suben la tasa de interés de deuda pública → sube la tasa de créditos al consumo → baja la demanda. <strong>Contrapartida:</strong> frena la industria, puede causar estancamiento y desempleo.</p></div>
     </section>
     <section class="section" id="tasa-de-interes">
-      <div class="section-header"><span class="section-icon">🏦</span><h2 class="section-title">Tasa de Interés</h2></div>
+      <div class="section-header" style="--section-color:#8b5cf6;--section-bg:rgba(139,92,246,.06);">
+        <span class="section-badge">03</span><span class="section-icon">🏦</span><h2 class="section-title">Tasa de Interés</h2>
+      </div>
       <div class="card" style="--accent:#8b5cf6"><h3>Definición</h3><p>Es el precio del dinero: lo que los prestatarios pagan por el uso temporal de fondos.</p><p>Tiene dos componentes: <strong>compensación por inflación</strong> + <strong>retorno real</strong> (cubre el riesgo de insolvencia y la pérdida de liquidez).</p></div>
       <div class="card" style="--accent:#8b5cf6"><h3>Tipos de tasa</h3><ul><li><strong>Tasa pasiva:</strong> la que pagan las instituciones sobre depósitos (ej. plazo fijo).</li><li><strong>Tasa activa:</strong> la que se cobra sobre préstamos.</li></ul><p style="margin-top:.5rem;">A mayor plazo → mayor interés (más riesgo). La tasa activa siempre es mayor que la tasa pasiva.</p></div>
     </section>
     <section class="section" id="balanza-comercial">
-      <div class="section-header"><span class="section-icon">⚖️</span><h2 class="section-title">Balanza Comercial</h2></div>
+      <div class="section-header" style="--section-color:#f59e0b;--section-bg:rgba(245,158,11,.06);">
+        <span class="section-badge">04</span><span class="section-icon">⚖️</span><h2 class="section-title">Balanza Comercial</h2>
+      </div>
       <div class="card" style="--accent:#f59e0b"><h3>Definición</h3><p>Registra las importaciones y exportaciones de un país en términos estrictamente comerciales.</p><p><strong>Saldo = Exportaciones − Importaciones</strong> (excluye servicios y transacciones de capital).</p></div>
       <div class="card" style="--accent:#f59e0b"><h3>Resultados posibles</h3><div class="sub-cards"><div class="sub-card"><h4>Superávit (favorable)</h4><p>Exportaciones > Importaciones. El país recibe más divisas de las que envía al exterior.</p></div><div class="sub-card"><h4>Déficit (negativo)</h4><p>Exportaciones < Importaciones. Se consume más del exterior de lo que se vende.</p></div></div></div>
     </section>
     <section class="section" id="balanza-de-pagos">
-      <div class="section-header"><span class="section-icon">🌐</span><h2 class="section-title">Balanza de Pagos</h2></div>
+      <div class="section-header" style="--section-color:#06b6d4;--section-bg:rgba(6,182,212,.06);">
+        <span class="section-badge">05</span><span class="section-icon">🌐</span><h2 class="section-title">Balanza de Pagos</h2>
+      </div>
       <div class="card" style="--accent:#06b6d4"><h3>Definición</h3><p>Instrumento que registra <strong>todas</strong> las operaciones de comercio de bienes/servicios y movimientos de capital entre países.</p><p>Usa contabilidad de partida doble: cada transacción genera un crédito y un débito de igual monto → el saldo final siempre es cero.</p></div>
       <div class="card" style="--accent:#06b6d4"><h3>1. Cuenta Corriente</h3><div class="struct-cards"><div class="struct-card" style="--accent:#06b6d4"><h4>Balanza comercial</h4><p>Importaciones y exportaciones de bienes.</p></div><div class="struct-card" style="--accent:#06b6d4"><h4>Balanza de servicios</h4><p>Turismo, transporte, seguros, comunicaciones.</p></div><div class="struct-card" style="--accent:#06b6d4"><h4>Ingresos / Rentas</h4><p>Patentes, derechos de autor, salarios, intereses, dividendos.</p></div><div class="struct-card" style="--accent:#06b6d4"><h4>Transferencias corrientes</h4><p>Remesas (sin contraprestación).</p></div></div></div>
       <div class="card" style="--accent:#06b6d4"><h3>2. Cuenta de Capital y Financiera</h3><div class="struct-cards"><div class="struct-card" style="--accent:#06b6d4"><h4>Cuenta de capital</h4><p>Operaciones unilaterales, adquisición/venta de activos no financieros.</p></div><div class="struct-card" style="--accent:#06b6d4"><h4>Cuenta financiera</h4><p>Inversión directa, inversión de cartera, otras inversiones.</p></div></div></div>
       <div class="card" style="--accent:#06b6d4"><h3>Componentes adicionales</h3><ul><li><strong>Variación de reservas:</strong> oro y divisas extranjeras.</li><li><strong>Errores y omisiones:</strong> partida de ajuste para cuadrar el balance.</li></ul><p style="margin-top:.5rem;">Déficit en cuenta corriente = importaciones > exportaciones (negativo). Superávit = exportaciones > importaciones.</p></div>
     </section>
     <section class="section" id="situacion-fiscal">
-      <div class="section-header"><span class="section-icon">🏛️</span><h2 class="section-title">Situación Fiscal</h2></div>
+      <div class="section-header" style="--section-color:#10b981;--section-bg:rgba(16,185,129,.06);">
+        <span class="section-badge">06</span><span class="section-icon">🏛️</span><h2 class="section-title">Situación Fiscal</h2>
+      </div>
       <div class="card" style="--accent:#10b981"><h3>Definición</h3><p>Política de ingresos vs. gastos del sector público.</p><ul><li><strong>Superávit fiscal:</strong> ingresos > gastos.</li><li><strong>Déficit fiscal:</strong> gastos > ingresos.</li></ul><p style="margin-top:.4rem;">Ingresos = impuestos. Gastos = gasto público.</p></div>
       <div class="card" style="--accent:#10b981"><h3>Conceptos clave</h3><div class="highlight-card" style="--accent:#10b981"><div class="label">Resultado Primario</div><p style="font-size:.9rem;color:#475569;">Ingresos − Gastos (corrientes o de capital), sin incluir intereses de deuda.</p></div><div class="highlight-card" style="--accent:#10b981"><div class="label">Resultado Financiero</div><p style="font-size:.9rem;color:#475569;">Resultado Primario + pagos de intereses de deuda.</p></div><p style="margin-top:.6rem;font-size:.88rem;color:#64748b;">Escenario posible: resultado primario positivo pero resultado financiero negativo = no se genera lo suficiente para cubrir los costos de la deuda.</p></div>
     </section>
     <section class="section" id="deuda-publica">
-      <div class="section-header"><span class="section-icon">📊</span><h2 class="section-title">Deuda Pública</h2></div>
+      <div class="section-header" style="--section-color:#ec4899;--section-bg:rgba(236,72,153,.06);">
+        <span class="section-badge">07</span><span class="section-icon">📊</span><h2 class="section-title">Deuda Pública</h2>
+      </div>
       <div class="card" style="--accent:#ec4899"><h3>Definición</h3><p>Total de deudas y compromisos del Estado con el sector privado (individuos, empresas, instituciones, nacionales o extranjeras).</p><p>Se representa en títulos valores negociables: <strong>Letras del Tesoro</strong>, <strong>Bonos</strong> y <strong>Obligaciones del Estado</strong>.</p><p>Cada título = compromiso de pagar al titular un monto al vencimiento; bonos y obligaciones además pagan intereses periódicos (cupón).</p></div>
       <div class="card" style="--accent:#ec4899"><h3>Deuda vs. Déficit</h3><table class="comparison-table"><thead><tr><th>Concepto</th><th>Descripción</th></tr></thead><tbody><tr><td><strong>Déficit</strong></td><td>Diferencia entre ingresos y gastos durante un período (generalmente un ejercicio presupuestario). Es un <em>flujo</em>.</td></tr><tr><td><strong>Deuda</strong></td><td>Acumulación de déficits hasta un momento dado. Es un <em>stock</em>.</td></tr></tbody></table><p style="margin-top:.6rem;font-size:.88rem;color:#64748b;">Ambos se expresan normalmente como porcentaje del PBI.</p></div>
     </section>
     <section class="section" id="calculadoras">
-      <div class="section-header"><span class="section-icon">🧮</span><h2 class="section-title">Calculadoras Interactivas</h2></div>
+      <div class="section-header" style="--section-color:#0d9488;--section-bg:rgba(13,148,136,.06);">
+        <span class="section-badge">🧮</span><span class="section-icon">🧮</span><h2 class="section-title">Calculadoras Interactivas</h2>
+      </div>
       <div class="calc-featured"><h3>💰 Salario Real vs Inflación y Tipo de Cambio</h3><p class="calc-subtitle">Calculá cómo la inflación y el tipo de cambio afectan tu salario real. Precargado con datos UOM Rama 17 (Sep 2025 → Sep 2026).</p><div class="calc-grid"><div class="calc-field"><label>Salario inicial ($)</label><input type="number" id="sal-ini" value="1120019.76" step="0.01"></div><div class="calc-field"><label>TC inicial ($/USD)</label><input type="number" id="tc-ini" value="1400" step="0.01"></div><div class="calc-field"><label>Salario final ($)</label><input type="number" id="sal-fin" value="1327956" step="0.01"></div><div class="calc-field"><label>TC final ($/USD)</label><input type="number" id="tc-fin" value="1540" step="0.01"></div><div class="calc-field"><label>Inflación del período (%)</label><input type="number" id="inflacion-per" value="33.70" step="0.01"></div></div><button class="calc-btn" onclick="calcSalarioReal()">📊 Calcular</button><div class="calc-results" id="sal-results"><div class="calc-result-row"><span class="label">Salario en USD (inicial)</span><span class="value" id="r-usd-ini"></span></div><div class="calc-result-row"><span class="label">Salario en USD (final)</span><span class="value" id="r-usd-fin"></span></div><div class="calc-result-row"><span class="label">Aumento nominal del salario</span><span class="value" id="r-aum-nom"></span></div><div class="calc-result-row"><span class="label">Variación del tipo de cambio</span><span class="value" id="r-var-tc"></span></div><div class="calc-result-row"><span class="label">Variación salario en USD</span><span class="value" id="r-var-usd"></span></div><div class="calc-result-row"><span class="label">Salario real deflactado ($)</span><span class="value" id="r-sal-real"></span></div><div class="calc-result-row"><span class="label">Variación salario real</span><span class="value" id="r-var-real"></span></div><div class="calc-result-row"><span class="label">Inflación en USD</span><span class="value" id="r-inf-usd"></span></div><div class="calc-chart-wrap"><canvas id="chart-salario" height="260"></canvas></div></div></div>
       <div class="calc-box"><h3>💱 Tipo de Cambio — Nominal vs Real</h3><div class="calc-grid"><div class="calc-field"><label>TC Nominal ($/USD)</label><input type="number" id="tcr-nominal" value="1540" step="0.01"></div><div class="calc-field"><label>Inflación local (%)</label><input type="number" id="tcr-inf-local" value="33.70" step="0.01"></div><div class="calc-field"><label>Inflación extranjera (%)</label><input type="number" id="tcr-inf-ext" value="3.5" step="0.01"></div></div><button class="calc-btn" onclick="calcTCReal()">Calcular</button><div class="calc-results" id="tcr-results"><div class="calc-result-row"><span class="label">TC Nominal</span><span class="value" id="r-tcr-nom"></span></div><div class="calc-result-row"><span class="label">TC Real</span><span class="value" id="r-tcr-real"></span></div><div class="calc-result-row"><span class="label">Diferencia (Nominal − Real)</span><span class="value" id="r-tcr-diff"></span></div><div class="calc-result-row"><span class="label">Interpretación</span><span class="value" id="r-tcr-interp" style="font-size:.82rem;max-width:60%;text-align:right;"></span></div><div class="calc-chart-wrap"><canvas id="chart-tc" height="220"></canvas></div></div></div>
       <div class="calc-box"><h3>🏦 Tasa de Interés — Simple sobre Monto</h3><div class="calc-grid"><div class="calc-field"><label>Monto ($)</label><input type="number" id="ti-monto" value="1000000" step="0.01"></div><div class="calc-field"><label>Tasa anual (%)</label><input type="number" id="ti-tasa" value="38" step="0.01"></div><div class="calc-field"><label>Plazo (meses)</label><input type="number" id="ti-plazo" value="12" step="1" min="1"></div><div class="calc-field"><label>Tipo</label><select id="ti-tipo"><option value="pasiva">Pasiva (depósito/plazo fijo)</option><option value="activa">Activa (préstamo)</option></select></div></div><button class="calc-btn" onclick="calcTasaInteres()">Calcular</button><div class="calc-results" id="ti-results"><div class="calc-result-row"><span class="label">Interés generado</span><span class="value" id="r-ti-interes"></span></div><div class="calc-result-row"><span class="label">Monto final</span><span class="value" id="r-ti-final"></span></div><div class="calc-result-row"><span class="label">Tasa proporcional del período</span><span class="value" id="r-ti-prop"></span></div><div class="calc-result-row"><span class="label">Tipo de tasa</span><span class="value" id="r-ti-tipo"></span></div><div class="calc-chart-wrap"><canvas id="chart-tasa" height="220"></canvas></div></div></div>
       <div class="calc-box"><h3>⚖️ Balanza Comercial</h3><div class="calc-grid"><div class="calc-field"><label>Exportaciones (M USD)</label><input type="number" id="bc-exp" value="7500" step="1"></div><div class="calc-field"><label>Importaciones (M USD)</label><input type="number" id="bc-imp" value="6200" step="1"></div></div><button class="calc-btn" onclick="calcBalanza()">Calcular</button><div class="calc-results" id="bc-results"><div class="calc-result-row"><span class="label">Saldo comercial</span><span class="value" id="r-bc-saldo"></span></div><div class="calc-result-row"><span class="label">Resultado</span><span class="value" id="r-bc-tipo"></span></div><div class="calc-result-row"><span class="label">Ratio Expo/Impo</span><span class="value" id="r-bc-ratio"></span></div><div class="calc-chart-wrap"><canvas id="chart-balanza" height="220"></canvas></div></div></div>
       <div class="calc-box"><h3>📊 Deuda Pública — Ratio Deuda/PBI</h3><div class="calc-grid"><div class="calc-field"><label>Deuda total (M USD)</label><input type="number" id="dp-deuda" value="400000" step="1"></div><div class="calc-field"><label>PBI (M USD)</label><input type="number" id="dp-pbi" value="640000" step="1"></div></div><button class="calc-btn" onclick="calcDeuda()">Calcular</button><div class="calc-results" id="dp-results"><div class="calc-result-row"><span class="label">Ratio Deuda/PBI</span><span class="value" id="r-dp-ratio"></span></div><div class="calc-result-row"><span class="label">Evaluación</span><span class="value" id="r-dp-eval" style="font-size:.82rem;max-width:65%;text-align:right;"></span></div><div class="calc-chart-wrap"><canvas id="chart-deuda" height="220"></canvas></div></div></div>
     </section>
+    <section class="section sim-section" id="simulador">
+      <div class="section-header" style="--section-color:#0d9488;--section-bg:rgba(13,148,136,.06);">
+        <span class="section-badge">🎛️</span><span class="section-icon">🎛️</span><h2 class="section-title">Simulador de Interdependencia Macroeconómica</h2>
+      </div>
+      <div class="sim-container">
+        <p class="sim-subtitle">Mové los sliders y observá en tiempo real cómo interactúan las variables de una economía tipo Argentina.</p>
+        <div class="sim-presets">
+          <button class="sim-preset-btn" onclick="simPreset('shock')">💥 Shock Devaluatorio</button>
+          <button class="sim-preset-btn" onclick="simPreset('tasas')">📈 Suba de Tasas</button>
+          <button class="sim-preset-btn" onclick="simPreset('ajuste')">✂️ Ajuste Fiscal</button>
+        </div>
+        <div class="sim-controls">
+          <div class="sim-slider-group">
+            <div class="sim-slider-label"><span>Devaluación (% anual)</span><span class="sim-slider-value" id="sim-dev-val">30</span></div>
+            <input type="range" class="sim-slider" id="sim-dev" min="0" max="100" value="30" step="1">
+          </div>
+          <div class="sim-slider-group">
+            <div class="sim-slider-label"><span>Tasa de Interés (% anual)</span><span class="sim-slider-value" id="sim-tasa-val">40</span></div>
+            <input type="range" class="sim-slider" id="sim-tasa" min="5" max="80" value="40" step="1">
+          </div>
+          <div class="sim-slider-group">
+            <div class="sim-slider-label"><span>Inflación (% anual)</span><span class="sim-slider-value" id="sim-inf-val">50</span></div>
+            <input type="range" class="sim-slider" id="sim-inf" min="0" max="200" value="50" step="1">
+          </div>
+          <div class="sim-slider-group">
+            <div class="sim-slider-label"><span>Gasto Público (% del PBI)</span><span class="sim-slider-value" id="sim-gasto-val">38</span></div>
+            <input type="range" class="sim-slider" id="sim-gasto" min="20" max="60" value="38" step="1">
+          </div>
+        </div>
+        <div class="sim-outputs">
+          <div class="sim-metric"><div class="sim-metric-label">Balanza Comercial (M USD)</div><div class="sim-metric-value neutral" id="sim-out-bc">—</div></div>
+          <div class="sim-metric"><div class="sim-metric-label">Saldo Cuenta Corriente (M USD)</div><div class="sim-metric-value neutral" id="sim-out-cc">—</div></div>
+          <div class="sim-metric"><div class="sim-metric-label">Resultado Fiscal (% PBI)</div><div class="sim-metric-value neutral" id="sim-out-fiscal">—</div></div>
+          <div class="sim-metric"><div class="sim-metric-label">Ratio Deuda/PBI (%)</div><div class="sim-metric-value neutral" id="sim-out-deuda">—</div></div>
+        </div>
+        <div class="sim-charts">
+          <div class="sim-chart-box"><canvas id="sim-chart-bar" height="260"></canvas></div>
+          <div class="sim-chart-box"><canvas id="sim-chart-radar" height="260"></canvas></div>
+        </div>
+        <div class="sim-interpretation">
+          <h4>📋 Interpretación</h4>
+          <p id="sim-interpretation-text">Ajustá los sliders para ver el análisis.</p>
+        </div>
+      </div>
+    </section>
     <section class="section quiz-section" id="quiz">
-      <div class="section-header"><span class="section-icon">✅</span><h2 class="section-title">Quiz de Autoevaluación</h2></div>
+      <div class="section-header" style="--section-color:#0d9488;--section-bg:rgba(13,148,136,.06);">
+        <span class="section-badge">✅</span><span class="section-icon">✅</span><h2 class="section-title">Quiz de Autoevaluación</h2>
+      </div>
       <p class="section-intro">Poné a prueba lo que aprendiste sobre las 7 variables macroeconómicas. Seleccioná la respuesta correcta en cada pregunta.</p>
       <div id="quiz-container"></div>
       <button class="quiz-btn" id="quiz-submit-btn" style="display:none;">Ver resultados</button>
@@ -225,6 +356,7 @@ body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background
 </div>
 <footer class="footer"><p>Joaquín De La Corte · <a href="https://joacodelacorte.netlify.app" target="_blank">joacodelacorte.netlify.app</a></p></footer>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/wordcloud@1.2.2/src/wordcloud2.min.js"></script>
 <script>
 (() => {
   const hamburger = document.getElementById('hamburgerBtn');
@@ -247,7 +379,7 @@ const FMT = new Intl.NumberFormat('es-AR', { minimumFractionDigits: 2, maximumFr
 const FMTPCT = v => (v >= 0 ? '+' : '') + v.toFixed(2) + '%';
 const chartInstances = {};
 function destroyChart(id) { if (chartInstances[id]) { chartInstances[id].destroy(); delete chartInstances[id]; } }
-const CHART_DEFAULTS = { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#475569', font: { size: 12 } } }, tooltip: { backgroundColor: '#ffffff', titleColor: '#0f172a', bodyColor: '#475569', borderColor: 'rgba(0,0,0,.12)', borderWidth: 1 } }, scales: { x: { ticks: { color: '#64748b' }, grid: { color: 'rgba(0,0,0,.06)' } }, y: { ticks: { color: '#64748b' }, grid: { color: 'rgba(0,0,0,.06)' } } } };
+const CHART_DEFAULTS = { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#475569', font: { size: 12, family: 'Inter' } } }, tooltip: { backgroundColor: '#ffffff', titleColor: '#0f172a', bodyColor: '#475569', borderColor: 'rgba(0,0,0,.12)', borderWidth: 1 } }, scales: { x: { ticks: { color: '#64748b' }, grid: { color: 'rgba(0,0,0,.06)' } }, y: { ticks: { color: '#64748b' }, grid: { color: 'rgba(0,0,0,.06)' } } } };
 function makeBarChart(canvasId, labels, datasets, opts) { opts = opts || {}; destroyChart(canvasId); const ctx = document.getElementById(canvasId).getContext('2d'); chartInstances[canvasId] = new Chart(ctx, { type: 'bar', data: { labels, datasets }, options: Object.assign({}, CHART_DEFAULTS, opts) }); }
 function animateValue(el, endVal, prefix, suffix, duration) { prefix = prefix || ''; suffix = suffix || ''; duration = duration || 800; const startTime = performance.now(); function update(t) { const p = Math.min((t - startTime) / duration, 1); const e = 1 - Math.pow(1 - p, 3); el.textContent = prefix + FMT.format(endVal * e) + suffix; if (p < 1) requestAnimationFrame(update); else el.textContent = prefix + FMT.format(endVal) + suffix; } requestAnimationFrame(update); }
 function animatePct(el, endVal, duration) { duration = duration || 800; const startTime = performance.now(); function update(t) { const p = Math.min((t - startTime) / duration, 1); const e = 1 - Math.pow(1 - p, 3); const c = endVal * e; el.textContent = (c >= 0 ? '+' : '') + c.toFixed(2) + '%'; if (p < 1) requestAnimationFrame(update); else el.textContent = FMTPCT(endVal); } requestAnimationFrame(update); }
@@ -257,6 +389,122 @@ function calcTasaInteres() { const m=+document.getElementById('ti-monto').value,
 function calcBalanza() { const exp=+document.getElementById('bc-exp').value, imp=+document.getElementById('bc-imp').value, saldo=exp-imp, ratio=exp/imp; const sEl=document.getElementById('r-bc-saldo'); animateValue(sEl,saldo,'M USD '); sEl.className='value '+(saldo>=0?'positive':'negative'); const tEl=document.getElementById('r-bc-tipo'); tEl.textContent=saldo>0?'\u2705 Super\u00e1vit comercial':saldo<0?'\ud83d\udd3b D\u00e9ficit comercial':'\u2696\ufe0f Equilibrio'; tEl.className='value '+(saldo>=0?'positive':'negative'); document.getElementById('r-bc-ratio').textContent=ratio.toFixed(3); document.getElementById('bc-results').classList.add('show'); makeBarChart('chart-balanza',['Exportaciones','Importaciones','Saldo'],[{label:'M USD',data:[exp,imp,saldo],backgroundColor:['rgba(34,197,94,.65)','rgba(239,68,68,.65)',saldo>=0?'rgba(13,148,136,.65)':'rgba(248,113,113,.65)'],borderColor:['#22c55e','#ef4444',saldo>=0?'#0d9488':'#f87171'],borderWidth:1}]); }
 function calcDeuda() { const d=+document.getElementById('dp-deuda').value, pbi=+document.getElementById('dp-pbi').value, ratio=(d/pbi)*100; document.getElementById('r-dp-ratio').textContent=ratio.toFixed(1)+'% del PBI'; const evalEl=document.getElementById('r-dp-eval'); let evalText,evalClass; if(ratio<40){evalText='Nivel bajo \u2014 margen fiscal amplio';evalClass='positive';}else if(ratio<60){evalText='Nivel moderado \u2014 atenci\u00f3n a la din\u00e1mica';evalClass='';}else if(ratio<90){evalText='Nivel elevado \u2014 riesgo de sostenibilidad';evalClass='negative';}else{evalText='Nivel cr\u00edtico \u2014 alta vulnerabilidad fiscal';evalClass='negative';} evalEl.textContent=evalText; evalEl.className='value '+evalClass; document.getElementById('dp-results').classList.add('show'); destroyChart('chart-deuda'); const ctx=document.getElementById('chart-deuda').getContext('2d'); chartInstances['chart-deuda']=new Chart(ctx,{type:'doughnut',data:{labels:['Deuda','Resto del PBI'],datasets:[{data:[d,Math.max(0,pbi-d)],backgroundColor:['rgba(236,72,153,.65)','rgba(148,163,184,.3)'],borderColor:['#ec4899','#94a3b8'],borderWidth:1}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#475569'}},tooltip:{backgroundColor:'#ffffff',titleColor:'#0f172a',bodyColor:'#475569',borderColor:'rgba(0,0,0,.12)',borderWidth:1}}}}); }
 document.addEventListener('DOMContentLoaded', () => { calcSalarioReal(); });
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  setTimeout(function() {
+    var canvas = document.getElementById('wordcloud-canvas');
+    if (!canvas || typeof WordCloud === 'undefined') return;
+    var rect = canvas.parentElement.getBoundingClientRect();
+    canvas.width = Math.floor(rect.width - 48);
+    canvas.height = 320;
+    var colors = ['#3b82f6','#ef4444','#8b5cf6','#f59e0b','#06b6d4','#10b981','#ec4899'];
+    var words = [
+      ['Tipo de Cambio', 8], ['Inflación', 8], ['PBI', 8], ['Deuda Pública', 8],
+      ['Tasa de Interés', 6], ['Balanza Comercial', 6], ['Déficit', 6], ['Superávit', 6], ['Exportaciones', 6], ['Importaciones', 6],
+      ['Devaluación', 4.5], ['Apreciación', 4.5], ['Hiperinflación', 4.5], ['Gasto Público', 4.5], ['Resultado Fiscal', 4.5],
+      ['Tasa Activa', 3.5], ['Tasa Pasiva', 3.5], ['Balanza de Pagos', 3.5], ['Cuenta Corriente', 3.5], ['Reservas', 3.5],
+      ['Tipo de Cambio Real', 2.5], ['Emisión Monetaria', 2.5], ['Indexación', 2.5], ['Spread Bancario', 2.5], ['Cuenta Capital', 2.5], ['Remesas', 2.5], ['Cupón', 2.5], ['Letras del Tesoro', 2.5], ['Bonos Soberanos', 2.5], ['Partida Doble', 2.5]
+    ];
+    var scaleFactor = Math.min(canvas.width / 700, 1);
+    var weightedWords = words.map(function(w) { return [w[0], Math.round(w[1] * 12 * scaleFactor)]; });
+    WordCloud(canvas, {
+      list: weightedWords,
+      gridSize: Math.round(8 * scaleFactor),
+      weightFactor: 1,
+      fontFamily: 'Inter, sans-serif',
+      fontWeight: '700',
+      color: function() { return colors[Math.floor(Math.random() * colors.length)]; },
+      rotateRatio: 0.3,
+      rotationSteps: 2,
+      backgroundColor: 'transparent',
+      drawOutOfBound: false,
+      shrinkToFit: true
+    });
+  }, 300);
+});
+</script>
+<script>
+(function() {
+  var simBarChart = null, simRadarChart = null;
+  var sliders = { dev: document.getElementById('sim-dev'), tasa: document.getElementById('sim-tasa'), inf: document.getElementById('sim-inf'), gasto: document.getElementById('sim-gasto') };
+  var valLabels = { dev: document.getElementById('sim-dev-val'), tasa: document.getElementById('sim-tasa-val'), inf: document.getElementById('sim-inf-val'), gasto: document.getElementById('sim-gasto-val') };
+  function getInputs() { return { devaluacion: +sliders.dev.value, tasa: +sliders.tasa.value, inflacion: +sliders.inf.value, gastoPublico: +sliders.gasto.value }; }
+  function compute(inp) {
+    var baseExports = 7000, baseImports = 6500, deuda = 400000, pbi = 640000, ingresosPct = 30;
+    var effInflation = inp.inflacion + inp.devaluacion * 0.4;
+    effInflation -= (inp.tasa - 30) * 0.2;
+    if (effInflation < 0) effInflation = 0;
+    var adjExports = baseExports * (1 + inp.devaluacion * 0.003);
+    var adjImports = baseImports * (1 - inp.devaluacion * 0.004);
+    adjImports *= (1 - (inp.tasa - 30) * 0.0015);
+    if (adjImports < 0) adjImports = 0;
+    var balanzaComercial = adjExports - adjImports;
+    var debtService = deuda * inp.tasa * 0.0001;
+    var interestAbroad = debtService * 0.3;
+    var cuentaCorriente = balanzaComercial - interestAbroad;
+    var ingresosReales = (ingresosPct / 100) * pbi * (1 - effInflation * 0.001);
+    var gastoReal = (inp.gastoPublico / 100) * pbi * (1 + effInflation * 0.0005);
+    var resultadoFiscalAbs = ingresosReales - gastoReal;
+    var resultadoFiscal = (resultadoFiscalAbs / pbi) * 100;
+    var deficit = resultadoFiscalAbs < 0 ? -resultadoFiscalAbs : 0;
+    var deudaPbi = ((deuda + deficit) / pbi) * 100;
+    return { adjExports: Math.round(adjExports), adjImports: Math.round(adjImports), balanzaComercial: Math.round(balanzaComercial), cuentaCorriente: Math.round(cuentaCorriente), resultadoFiscal: resultadoFiscal, deudaPbi: deudaPbi };
+  }
+  function formatNum(v) { var sign = v >= 0 ? '+' : ''; return sign + Math.round(v).toLocaleString('es-AR'); }
+  function updateOutputs() {
+    var inp = getInputs(), r = compute(inp);
+    valLabels.dev.textContent = inp.devaluacion;
+    valLabels.tasa.textContent = inp.tasa;
+    valLabels.inf.textContent = inp.inflacion;
+    valLabels.gasto.textContent = inp.gastoPublico;
+    var bcEl = document.getElementById('sim-out-bc');
+    bcEl.textContent = formatNum(r.balanzaComercial);
+    bcEl.className = 'sim-metric-value ' + (r.balanzaComercial >= 0 ? 'positive' : 'negative');
+    var ccEl = document.getElementById('sim-out-cc');
+    ccEl.textContent = formatNum(r.cuentaCorriente);
+    ccEl.className = 'sim-metric-value ' + (r.cuentaCorriente >= 0 ? 'positive' : 'negative');
+    var fiscEl = document.getElementById('sim-out-fiscal');
+    fiscEl.textContent = (r.resultadoFiscal >= 0 ? '+' : '') + r.resultadoFiscal.toFixed(2) + '%';
+    fiscEl.className = 'sim-metric-value ' + (r.resultadoFiscal >= 0 ? 'positive' : 'negative');
+    var deudaEl = document.getElementById('sim-out-deuda');
+    deudaEl.textContent = r.deudaPbi.toFixed(1) + '%';
+    deudaEl.className = 'sim-metric-value ' + (r.deudaPbi < 60 ? 'positive' : r.deudaPbi < 90 ? 'neutral' : 'negative');
+    if (simBarChart) simBarChart.destroy();
+    var ctxBar = document.getElementById('sim-chart-bar').getContext('2d');
+    simBarChart = new Chart(ctxBar, { type: 'bar', data: { labels: ['Exportaciones', 'Importaciones', 'Saldo Comercial'], datasets: [{ label: 'M USD', data: [r.adjExports, r.adjImports, r.balanzaComercial], backgroundColor: ['rgba(16,185,129,.7)', 'rgba(239,68,68,.7)', r.balanzaComercial >= 0 ? 'rgba(6,182,212,.7)' : 'rgba(236,72,153,.7)'], borderColor: ['#10b981','#ef4444', r.balanzaComercial >= 0 ? '#06b6d4' : '#ec4899'], borderWidth: 1, borderRadius: 6 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { backgroundColor: '#fff', titleColor: '#0f172a', bodyColor: '#475569', borderColor: 'rgba(0,0,0,.12)', borderWidth: 1 } }, scales: { x: { ticks: { color: '#64748b', font: { family: 'Inter' } }, grid: { display: false } }, y: { ticks: { color: '#64748b' }, grid: { color: 'rgba(0,0,0,.06)' } } } } });
+    var bcNorm = Math.max(0, Math.min(100, (r.balanzaComercial + 2000) / 40));
+    var ccNorm = Math.max(0, Math.min(100, (r.cuentaCorriente + 5000) / 100));
+    var fiscNorm = Math.max(0, Math.min(100, (r.resultadoFiscal + 10) * 5));
+    var deudaNorm = Math.max(0, Math.min(100, 100 - r.deudaPbi));
+    if (simRadarChart) simRadarChart.destroy();
+    var ctxRadar = document.getElementById('sim-chart-radar').getContext('2d');
+    simRadarChart = new Chart(ctxRadar, { type: 'radar', data: { labels: ['Bal. Comercial', 'Cuenta Corriente', 'Resultado Fiscal', 'Sostenibilidad Deuda'], datasets: [{ label: 'Estado actual', data: [bcNorm, ccNorm, fiscNorm, deudaNorm], backgroundColor: 'rgba(13,148,136,.15)', borderColor: '#0d9488', borderWidth: 2, pointBackgroundColor: '#0d9488', pointBorderColor: '#fff', pointRadius: 4 }] }, options: { responsive: true, maintainAspectRatio: false, scales: { r: { beginAtZero: true, max: 100, ticks: { display: false }, grid: { color: 'rgba(0,0,0,.08)' }, pointLabels: { color: '#475569', font: { size: 11, family: 'Inter', weight: '600' } } } }, plugins: { legend: { display: false } } } });
+    var texts = [];
+    if (r.balanzaComercial > 500) texts.push('La balanza comercial muestra superávit sólido gracias a la competitividad exportadora.');
+    else if (r.balanzaComercial > 0) texts.push('La balanza comercial es levemente positiva.');
+    else texts.push('La balanza comercial es deficitaria — las importaciones superan las exportaciones.');
+    if (r.cuentaCorriente < -2000) texts.push('La cuenta corriente está muy presionada por el servicio de deuda externa.');
+    else if (r.cuentaCorriente < 0) texts.push('La cuenta corriente es negativa por los pagos de intereses al exterior.');
+    else texts.push('La cuenta corriente es positiva: el superávit comercial compensa los servicios de deuda.');
+    if (r.resultadoFiscal < -3) texts.push('El déficit fiscal es elevado y podría requerir financiamiento con deuda.');
+    else if (r.resultadoFiscal < 0) texts.push('Hay déficit fiscal moderado.');
+    else texts.push('El resultado fiscal es positivo — las cuentas públicas están equilibradas.');
+    if (r.deudaPbi > 90) texts.push('El ratio deuda/PBI es crítico y compromete la sostenibilidad.');
+    else if (r.deudaPbi > 60) texts.push('El ratio deuda/PBI es elevado y merece atención.');
+    else texts.push('El ratio deuda/PBI se mantiene en niveles manejables.');
+    document.getElementById('sim-interpretation-text').textContent = texts.join(' ');
+  }
+  Object.keys(sliders).forEach(function(k) { sliders[k].addEventListener('input', updateOutputs); });
+  window.simPreset = function(scenario) {
+    if (scenario === 'shock') { sliders.dev.value = 60; sliders.tasa.value = 45; sliders.inf.value = 80; sliders.gasto.value = 38; }
+    else if (scenario === 'tasas') { sliders.dev.value = 10; sliders.tasa.value = 70; sliders.inf.value = 25; sliders.gasto.value = 35; }
+    else if (scenario === 'ajuste') { sliders.dev.value = 20; sliders.tasa.value = 35; sliders.inf.value = 40; sliders.gasto.value = 25; }
+    updateOutputs();
+  };
+  document.addEventListener('DOMContentLoaded', function() { setTimeout(updateOutputs, 100); });
+  if (document.readyState !== 'loading') setTimeout(updateOutputs, 100);
+})();
 </script>
 <script>
 (function(){

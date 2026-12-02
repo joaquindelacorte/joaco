@@ -45,6 +45,7 @@ body { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; b
 .sidebar-nav a[href="#simulador"]:hover, .sidebar-nav a[href="#simulador"].active { border-left-color: #0d9488; color: #0d9488; }
 .sidebar-nav a[href="#quiz"]:hover, .sidebar-nav a[href="#quiz"].active { border-left-color: #0d9488; color: #0d9488; }
 .sidebar-nav a[href="#evolucion-historica"]:hover, .sidebar-nav a[href="#evolucion-historica"].active { border-left-color: #0d9488; color: #0d9488; }
+.sidebar-nav a[href="#simulador-historico"]:hover, .sidebar-nav a[href="#simulador-historico"].active { border-left-color: #0d9488; color: #0d9488; }
 .sidebar-nav .nav-icon { font-size: 1.1rem; width: 1.4rem; text-align: center; }
 .sidebar-overlay { display: none; position: fixed; inset: 0; z-index: 49; background: rgba(0,0,0,.3); backdrop-filter: blur(4px); }
 .main { flex: 1; min-width: 0; padding: 2.5rem 2.5rem 4rem; max-width: 920px; margin: 0 auto; }
@@ -156,6 +157,42 @@ body { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; b
 .hist-chart-box h4 { font-size: .9rem; font-weight: 700; color: #0f172a; margin-bottom: .75rem; }
 .hist-chart-box canvas { width: 100% !important; max-height: 300px; }
 .hist-disclaimer { margin-top: 1rem; padding: .75rem 1rem; background: #fffbeb; border: 1px solid rgba(245,158,11,.2); border-radius: 8px; font-size: .82rem; color: #92400e; line-height: 1.5; }
+/* Reading progress bar */
+.reading-progress { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg, #0d9488, #2dd4bf); z-index: 200; transition: width .1s linear; width: 0; }
+/* Tooltips info-icons */
+.tt { display: inline-flex; align-items: center; justify-content: center; width: 1.15em; height: 1.15em; font-size: .72em; font-weight: 700; color: #0d9488; background: rgba(13,148,136,.1); border-radius: 50%; cursor: help; position: relative; vertical-align: super; margin-left: 2px; line-height: 1; user-select: none; transition: background .2s; }
+.tt:hover, .tt:focus { background: rgba(13,148,136,.25); }
+.tt .ttp { display: none; position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); min-width: 220px; max-width: 320px; padding: .6rem .8rem; background: #0f172a; color: #f1f5f9; font-size: .82rem; font-weight: 400; line-height: 1.5; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.25); z-index: 300; pointer-events: none; text-align: left; white-space: normal; }
+.tt .ttp::after { content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); border: 6px solid transparent; border-top-color: #0f172a; }
+.tt:hover .ttp, .tt:focus .ttp { display: block; }
+/* Historical simulator */
+.hsim-container { background: #ffffff; border: 1px solid rgba(0,0,0,.07); border-radius: 14px; padding: 1.75rem; box-shadow: 0 2px 8px rgba(0,0,0,.04); }
+.hsim-controls { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; align-items: flex-end; }
+.hsim-controls .calc-field { flex: 1; min-width: 180px; }
+.hsim-results-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+.hsim-result-card { border-radius: 12px; padding: 1.15rem; text-align: center; border: 2px solid transparent; transition: all .3s ease; }
+.hsim-result-card.colchon { background: #fef2f2; border-color: rgba(239,68,68,.2); }
+.hsim-result-card.plazo { background: #f5f3ff; border-color: rgba(139,92,246,.2); }
+.hsim-result-card.dolar { background: #ecfdf5; border-color: rgba(5,150,105,.2); }
+.hsim-result-card.winner { box-shadow: 0 0 0 3px rgba(13,148,136,.4); border-color: #0d9488; transform: scale(1.03); }
+.hsim-result-card .hsim-label { font-size: .72rem; text-transform: uppercase; letter-spacing: .8px; font-weight: 700; margin-bottom: .3rem; }
+.hsim-result-card.colchon .hsim-label { color: #dc2626; }
+.hsim-result-card.plazo .hsim-label { color: #8b5cf6; }
+.hsim-result-card.dolar .hsim-label { color: #059669; }
+.hsim-result-card .hsim-amount { font-size: 1.3rem; font-weight: 800; color: #0f172a; font-variant-numeric: tabular-nums; }
+.hsim-result-card .hsim-detail { font-size: .78rem; color: #64748b; margin-top: .25rem; }
+.hsim-winner-badge { display: inline-block; background: #0d9488; color: #fff; font-size: .7rem; font-weight: 700; padding: .15rem .5rem; border-radius: 4px; text-transform: uppercase; letter-spacing: .5px; margin-top: .4rem; }
+.hsim-chart-wrap { margin-bottom: 1.5rem; background: #f8fafc; border-radius: 10px; padding: 1rem; border: 1px solid rgba(0,0,0,.05); }
+.hsim-chart-wrap canvas { width: 100% !important; max-height: 360px; }
+.hsim-insight { background: linear-gradient(135deg, #f0fdfa 0%, #ecfeff 100%); border: 1px solid rgba(13,148,136,.15); border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+.hsim-insight h4 { font-size: .85rem; font-weight: 700; color: #0f766e; margin-bottom: .4rem; text-transform: uppercase; letter-spacing: .5px; }
+.hsim-insight p { font-size: .88rem; color: #475569; line-height: 1.6; }
+.hsim-source { margin-top: 1rem; padding: .75rem 1rem; background: #f8fafc; border: 1px solid rgba(0,0,0,.08); border-radius: 8px; font-size: .78rem; color: #64748b; line-height: 1.5; }
+.hsim-source strong { color: #475569; }
+@media (max-width: 768px) {
+  .hsim-results-grid { grid-template-columns: 1fr; }
+  .hsim-controls { flex-direction: column; }
+}
 .quiz-section .section-intro { font-size: .95rem; color: #475569; margin-bottom: 1.5rem; }
 .quiz-card { background: #ffffff; border: 1px solid rgba(0,0,0,.07); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.25rem; transition: all .3s ease; box-shadow: 0 2px 8px rgba(0,0,0,.04); }
 .quiz-card:hover { box-shadow: 0 6px 20px rgba(0,0,0,.08); }
@@ -202,6 +239,7 @@ body { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; b
 </style>
 </head>
 <body>
+<div class="reading-progress" id="readingProgress"></div>
 <header class="header">
   <div style="display:flex;align-items:center;gap:1rem;">
     <button class="hamburger" id="hamburgerBtn" aria-label="Menú"><span></span><span></span><span></span></button>
@@ -227,6 +265,7 @@ body { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; b
       </li>
       <li><a href="#simulador"><span class="nav-icon">🎛️</span>Simulador</a></li>
       <li><a href="#evolucion-historica"><span class="nav-icon">📉</span>Evolución Histórica</a></li>
+      <li><a href="#simulador-historico"><span class="nav-icon">🏦</span>Simulador Histórico</a></li>
       <li><a href="#quiz"><span class="nav-icon">✅</span>Quiz</a></li>
     </ul>
   </aside>
@@ -249,7 +288,7 @@ body { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; b
       <div class="section-header" style="--section-color:#3b82f6;--section-bg:rgba(59,130,246,.06);">
         <span class="section-badge">01</span><span class="section-icon">💱</span><h2 class="section-title">Tipo de Cambio</h2>
       </div>
-      <div class="card" style="--accent:#3b82f6"><h3>Definición</h3><p>El tipo de cambio es el precio de una moneda en términos de otra. Es una de las variables más relevantes para las decisiones económicas de empresas e individuos.</p></div>
+      <div class="card" style="--accent:#3b82f6"><h3>Definición</h3><p>El tipo de cambio es el precio de una moneda en términos de otra.<span class="tt" tabindex="0">ⓘ<span class="ttp">Por ejemplo, si 1 USD = $1.030 ARS, ese es el tipo de cambio nominal peso/dólar.</span></span> Es una de las variables más relevantes para las decisiones económicas de empresas e individuos.</p></div>
       <div class="card" style="--accent:#3b82f6"><h3>Tipo de Cambio Nominal</h3><p>Es el precio de la moneda doméstica expresado en unidades de moneda extranjera.</p><ul><li><strong>Apreciación:</strong> la moneda local puede comprar más unidades de moneda extranjera.</li><li><strong>Depreciación:</strong> la moneda local puede comprar menos unidades de moneda extranjera.</li></ul></div>
       <div class="card" style="--accent:#3b82f6"><h3>Tipo de Cambio Real</h3><p>Tiene en cuenta los niveles de precios domésticos y extranjeros. Cuantifica el precio de una canasta de bienes en un país en relación con la misma canasta en otro país.</p><p>Es el indicador más preciso del poder adquisitivo relativo entre dos economías.</p></div>
     </section>
@@ -257,7 +296,7 @@ body { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; b
       <div class="section-header" style="--section-color:#ef4444;--section-bg:rgba(239,68,68,.06);">
         <span class="section-badge">02</span><span class="section-icon">📈</span><h2 class="section-title">Inflación</h2>
       </div>
-      <div class="card" style="--accent:#ef4444"><h3>Definición</h3><p>Aumento generalizado y sostenido de los precios durante un período. Refleja la pérdida de poder adquisitivo de la moneda. Se mide utilizando índices de precios (canasta ponderada de bienes y servicios).</p></div>
+      <div class="card" style="--accent:#ef4444"><h3>Definición</h3><p>Aumento generalizado y sostenido de los precios durante un período.<span class="tt" tabindex="0">ⓘ<span class="ttp">En Argentina, el INDEC mide la inflación con el IPC (Índice de Precios al Consumidor), que sigue una canasta de ~700 bienes y servicios.</span></span> Refleja la pérdida de poder adquisitivo de la moneda. Se mide utilizando índices de precios (canasta ponderada de bienes y servicios).</p></div>
       <div class="card" style="--accent:#ef4444"><h3>Causas (visión ortodoxa)</h3><div class="sub-cards"><div class="sub-card"><h4>Por demanda</h4><p>La demanda excede la capacidad de producción e importación → los precios suben.</p></div><div class="sub-card"><h4>Por costos</h4><p>Suben los precios de las materias primas → los productores trasladan los costos al consumidor.</p></div><div class="sub-card"><h4>Autoconstruida</h4><p>Aumentos futuros anticipados → ajuste gradual preventivo de precios.</p></div><div class="sub-card"><h4>Por expectativas</h4><p>Circular: los agentes suben precios para contrarrestar la inflación esperada.</p></div></div><p style="margin-top:.75rem;font-size:.88rem;color:#64748b;">Además, economías concentradas con pocos proveedores generan fijadores de precios sin competencia.</p></div>
       <div class="card" style="--accent:#ef4444"><h3>Clasificación por magnitud</h3><table class="comparison-table"><thead><tr><th>Tipo</th><th>Características</th></tr></thead><tbody><tr><td><strong>Moderada</strong></td><td>Aumento lento de precios. La gente confía en la moneda. Se firman contratos a largo plazo.</td></tr><tr><td><strong>Galopante</strong></td><td>30–240% anual. Contratos indexados a precios o moneda extranjera. La gente minimiza la tenencia de efectivo.</td></tr><tr><td><strong>Hiperinflación</strong></td><td>50% mensual (~13.000% anual). Crisis severa, ajustes salariales diarios. Causada por emisión monetaria descontrolada.</td></tr></tbody></table></div>
       <div class="card" style="--accent:#ef4444"><h3>¿Cómo frenarla?</h3><p>Los Bancos Centrales suben la tasa de interés de deuda pública → sube la tasa de créditos al consumo → baja la demanda. <strong>Contrapartida:</strong> frena la industria, puede causar estancamiento y desempleo.</p></div>
@@ -266,7 +305,7 @@ body { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; b
       <div class="section-header" style="--section-color:#8b5cf6;--section-bg:rgba(139,92,246,.06);">
         <span class="section-badge">03</span><span class="section-icon">🏦</span><h2 class="section-title">Tasa de Interés</h2>
       </div>
-      <div class="card" style="--accent:#8b5cf6"><h3>Definición</h3><p>Es el precio del dinero: lo que los prestatarios pagan por el uso temporal de fondos.</p><p>Tiene dos componentes: <strong>compensación por inflación</strong> + <strong>retorno real</strong> (cubre el riesgo de insolvencia y la pérdida de liquidez).</p></div>
+      <div class="card" style="--accent:#8b5cf6"><h3>Definición</h3><p>Es el precio del dinero: lo que los prestatarios pagan por el uso temporal de fondos.<span class="tt" tabindex="0">ⓘ<span class="ttp">La tasa de referencia en Argentina la fija el BCRA. En 2023 llegó al 133% anual (TEA); en 2024 bajó al entorno del 30-40%.</span></span></p><p>Tiene dos componentes: <strong>compensación por inflación</strong> + <strong>retorno real</strong><span class="tt" tabindex="0">ⓘ<span class="ttp">Si la inflación es 50% y la tasa es 40%, el retorno real es negativo: perdés poder de compra aunque cobres intereses.</span></span> (cubre el riesgo de insolvencia y la pérdida de liquidez).</p></div>
       <div class="card" style="--accent:#8b5cf6"><h3>Tipos de tasa</h3><ul><li><strong>Tasa pasiva:</strong> la que pagan las instituciones sobre depósitos (ej. plazo fijo).</li><li><strong>Tasa activa:</strong> la que se cobra sobre préstamos.</li></ul><p style="margin-top:.5rem;">A mayor plazo → mayor interés (más riesgo). La tasa activa siempre es mayor que la tasa pasiva.</p></div>
       <div class="card" style="--accent:#8b5cf6">
         <h3>📋 Cuadro Comparativo: Tipos de Tasa de Interés</h3>
@@ -356,7 +395,7 @@ body { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; b
       <div class="section-header" style="--section-color:#10b981;--section-bg:rgba(16,185,129,.06);">
         <span class="section-badge">06</span><span class="section-icon">🏛️</span><h2 class="section-title">Situación Fiscal</h2>
       </div>
-      <div class="card" style="--accent:#10b981"><h3>Definición</h3><p>Política de ingresos vs. gastos del sector público.</p><ul><li><strong>Superávit fiscal:</strong> ingresos > gastos.</li><li><strong>Déficit fiscal:</strong> gastos > ingresos.</li></ul><p style="margin-top:.4rem;">Ingresos = impuestos. Gastos = gasto público.</p></div>
+      <div class="card" style="--accent:#10b981"><h3>Definición</h3><p>Política de ingresos vs. gastos del sector público.<span class="tt" tabindex="0">ⓘ<span class="ttp">En Argentina, el Ministerio de Economía publica mensualmente los datos de recaudación y gasto. El resultado fiscal es clave para saber si el Estado necesita financiarse con deuda o emisión.</span></span></p><ul><li><strong>Superávit fiscal:</strong> ingresos > gastos.</li><li><strong>Déficit fiscal:</strong> gastos > ingresos.</li></ul><p style="margin-top:.4rem;">Ingresos = impuestos. Gastos = gasto público.</p></div>
       <div class="card" style="--accent:#10b981"><h3>Conceptos clave</h3><div class="highlight-card" style="--accent:#10b981"><div class="label">Resultado Primario</div><p style="font-size:.9rem;color:#475569;">Ingresos − Gastos (corrientes o de capital), sin incluir intereses de deuda.</p></div><div class="highlight-card" style="--accent:#10b981"><div class="label">Resultado Financiero</div><p style="font-size:.9rem;color:#475569;">Resultado Primario + pagos de intereses de deuda.</p></div><p style="margin-top:.6rem;font-size:.88rem;color:#64748b;">Escenario posible: resultado primario positivo pero resultado financiero negativo = no se genera lo suficiente para cubrir los costos de la deuda.</p></div>
     </section>
     <section class="section" id="deuda-publica">
@@ -432,6 +471,60 @@ body { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; b
         <div class="hist-chart-box" style="grid-column: 1 / -1;"><h4>🏦 Tasa de Interés de Referencia (% anual)</h4><canvas id="hist-chart-tasa" height="260"></canvas></div>
       </div>
       <div class="hist-disclaimer">⚠️ <strong>Aviso:</strong> Todos los datos mostrados en estos gráficos son ilustrativos y tienen fines exclusivamente educativos. No representan series oficiales del INDEC, BCRA ni ningún organismo público. Para datos reales, consultá las fuentes oficiales.</div>
+    </section>
+    <section class="section" id="simulador-historico">
+      <div class="section-header" style="--section-color:#0d9488;--section-bg:rgba(13,148,136,.06);">
+        <span class="section-badge">🏦</span><span class="section-icon">📊</span><h2 class="section-title">Simulador Histórico: ¿Dónde hubiera convenido estar?</h2>
+      </div>
+      <p style="font-size:.92rem;color:#475569;margin-bottom:.5rem;line-height:1.6;">Elegí un año de inicio y un monto en pesos. El simulador compara qué hubiera pasado con ese dinero en tres escenarios reales de la economía argentina (2010–2024), usando datos oficiales de inflación (INDEC) y tipo de cambio (BCRA/ArgentinaDatos).</p>
+      <div class="hsim-container">
+        <div class="hsim-controls">
+          <div class="calc-field">
+            <label>Año de inicio</label>
+            <select id="hsim-year">
+              <option value="2010">2010</option><option value="2011">2011</option><option value="2012">2012</option>
+              <option value="2013">2013</option><option value="2014" selected>2014</option><option value="2015">2015</option>
+              <option value="2016">2016</option><option value="2017">2017</option><option value="2018">2018</option>
+              <option value="2019">2019</option><option value="2020">2020</option><option value="2021">2021</option>
+              <option value="2022">2022</option><option value="2023">2023</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label>Monto inicial ($)</label>
+            <input type="number" id="hsim-monto" value="100000" min="1000" step="1000">
+          </div>
+          <div style="flex:0 0 auto;">
+            <button class="calc-btn" onclick="runHsim()">📊 Simular</button>
+          </div>
+        </div>
+        <div class="hsim-results-grid" id="hsim-results" style="display:none;">
+          <div class="hsim-result-card colchon" id="hsim-card-colchon">
+            <div class="hsim-label">💸 Pesos bajo el colchón</div>
+            <div class="hsim-amount" id="hsim-val-colchon">—</div>
+            <div class="hsim-detail" id="hsim-det-colchon"></div>
+          </div>
+          <div class="hsim-result-card plazo" id="hsim-card-plazo">
+            <div class="hsim-label">🏦 Plazo fijo en pesos</div>
+            <div class="hsim-amount" id="hsim-val-plazo">—</div>
+            <div class="hsim-detail" id="hsim-det-plazo"></div>
+          </div>
+          <div class="hsim-result-card dolar" id="hsim-card-dolar">
+            <div class="hsim-label">💵 Dólares (oficial)</div>
+            <div class="hsim-amount" id="hsim-val-dolar">—</div>
+            <div class="hsim-detail" id="hsim-det-dolar"></div>
+          </div>
+        </div>
+        <div class="hsim-chart-wrap">
+          <canvas id="hsim-chart" height="360"></canvas>
+        </div>
+        <div class="hsim-insight" id="hsim-insight" style="display:none;">
+          <h4>📋 Interpretación</h4>
+          <p id="hsim-insight-text"></p>
+        </div>
+        <div class="hsim-source">
+          <strong>Fuentes y metodología:</strong> Inflación anual: INDEC (IPC). Tipo de cambio oficial fin de año: BCRA / ArgentinaDatos. Tasa pasiva de plazo fijo: estimación basada en tasa BADLAR/política monetaria del período — en años de represión financiera (2010–2015, 2020–2022) se usó inflación −8pp; en años de tasas altas (2016–2019, 2023–2024) se usó inflación −3pp. <strong>Este es un ejercicio educativo simplificado — no constituye recomendación de inversión.</strong> Los resultados reales dependen de plazos exactos, comisiones, impuestos y condiciones de cada año.
+        </div>
+      </div>
     </section>
     <section class="section quiz-section" id="quiz">
       <div class="section-header" style="--section-color:#0d9488;--section-bg:rgba(13,148,136,.06);">
@@ -678,6 +771,223 @@ document.addEventListener('DOMContentLoaded', function() {
       });
     }, 200);
   });
+})();
+</script>
+<script>
+// Reading progress bar
+(function() {
+  var bar = document.getElementById('readingProgress');
+  if (!bar) return;
+  window.addEventListener('scroll', function() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if (h <= 0) { bar.style.width = '100%'; return; }
+    bar.style.width = Math.min(100, (window.scrollY / h) * 100) + '%';
+  }, { passive: true });
+})();
+</script>
+<script>
+// Historical simulator with real Argentina data 2010-2024
+(function() {
+  var DATA = {
+    2010: { inf: 25.70, usd: 3.97 },
+    2011: { inf: 23.97, usd: 4.30 },
+    2012: { inf: 25.98, usd: 4.92 },
+    2013: { inf: 23.28, usd: 6.52 },
+    2014: { inf: 38.53, usd: 8.55 },
+    2015: { inf: 27.50, usd: 12.94 },
+    2016: { inf: 40.30, usd: 15.85 },
+    2017: { inf: 24.80, usd: 18.65 },
+    2018: { inf: 47.65, usd: 37.70 },
+    2019: { inf: 53.81, usd: 59.90 },
+    2020: { inf: 36.10, usd: 84.15 },
+    2021: { inf: 50.90, usd: 102.75 },
+    2022: { inf: 94.80, usd: 177.10 },
+    2023: { inf: 211.40, usd: 808.45 },
+    2024: { inf: 117.80, usd: 1030.00 }
+  };
+  // Plazo fijo rate = inflation - spread (repressed years: -8pp, high-rate years: -3pp)
+  var REPRESSED = { 2010:1, 2011:1, 2012:1, 2013:1, 2014:1, 2015:1, 2020:1, 2021:1, 2022:1 };
+  function pfRate(year) {
+    var spread = REPRESSED[year] ? 8 : 3;
+    return Math.max(0, DATA[year].inf - spread);
+  }
+  var hsimChart = null;
+  var FMT = new Intl.NumberFormat('es-AR', { maximumFractionDigits: 0 });
+
+  window.runHsim = function() {
+    var startYear = +document.getElementById('hsim-year').value;
+    var monto = +document.getElementById('hsim-monto').value;
+    if (!monto || monto <= 0) monto = 100000;
+    var endYear = 2024;
+    if (startYear >= endYear) { alert('El año de inicio debe ser anterior a 2024.'); return; }
+
+    // Build year-by-year series
+    var years = [];
+    for (var y = startYear; y <= endYear; y++) years.push(y);
+
+    // Colchon: stays the same nominal, loses to inflation
+    // We track "value in purchasing power of start year"
+    // But per request: show final amounts and compare
+    // Colchon: nominal stays monto, real value = monto / cumInf
+    // Plazo fijo: compound yearly
+    // Dolar: buy USD at start, value at end
+
+    var usdStart = DATA[startYear].usd;
+    var usdEnd = DATA[endYear].usd;
+    var usdBought = monto / usdStart;
+
+    // Year-by-year tracking for chart (nominal pesos value)
+    var colchonSeries = [monto];
+    var plazoSeries = [monto];
+    var dolarSeries = [monto]; // valued in pesos at each year's rate
+
+    var plazoAccum = monto;
+    for (var i = 1; i < years.length; i++) {
+      var y = years[i];
+      // Plazo fijo compounds
+      plazoAccum = plazoAccum * (1 + pfRate(y) / 100);
+      plazoSeries.push(Math.round(plazoAccum));
+      // Colchon stays the same
+      colchonSeries.push(monto);
+      // Dolar: same USD, valued at this year's rate
+      dolarSeries.push(Math.round(usdBought * DATA[y].usd));
+    }
+
+    // Inflation-adjusted "real value" at end
+    var cumInf = 1;
+    for (var i = 1; i < years.length; i++) {
+      cumInf *= (1 + DATA[years[i]].inf / 100);
+    }
+    var colchonReal = monto / cumInf;
+    var plazoReal = plazoAccum / cumInf;
+    var dolarFinal = usdBought * usdEnd;
+    var dolarReal = dolarFinal / cumInf;
+
+    // Find winner (highest real value)
+    var vals = [
+      { key: 'colchon', real: colchonReal, nominal: monto },
+      { key: 'plazo', real: plazoReal, nominal: plazoAccum },
+      { key: 'dolar', real: dolarReal, nominal: dolarFinal }
+    ];
+    vals.sort(function(a, b) { return b.real - a.real; });
+    var winnerKey = vals[0].key;
+
+    // Update cards
+    document.getElementById('hsim-results').style.display = 'grid';
+    document.getElementById('hsim-val-colchon').textContent = '$ ' + FMT.format(monto);
+    document.getElementById('hsim-det-colchon').textContent = 'Poder de compra real: $ ' + FMT.format(colchonReal) + ' (perdió ' + ((1 - colchonReal / monto) * 100).toFixed(1) + '%)';
+    document.getElementById('hsim-val-plazo').textContent = '$ ' + FMT.format(Math.round(plazoAccum));
+    document.getElementById('hsim-det-plazo').textContent = 'Poder de compra real: $ ' + FMT.format(Math.round(plazoReal)) + ' (' + (plazoReal >= monto ? 'ganó ' : 'perdió ') + Math.abs(((plazoReal / monto - 1) * 100)).toFixed(1) + '%)';
+    document.getElementById('hsim-val-dolar').textContent = '$ ' + FMT.format(Math.round(dolarFinal));
+    document.getElementById('hsim-det-dolar').textContent = 'USD ' + FMT.format(Math.round(usdBought)) + ' comprados a $' + usdStart.toFixed(2) + ' → real: $ ' + FMT.format(Math.round(dolarReal));
+
+    // Winner badge
+    ['colchon', 'plazo', 'dolar'].forEach(function(k) {
+      var card = document.getElementById('hsim-card-' + k);
+      card.classList.remove('winner');
+      var oldBadge = card.querySelector('.hsim-winner-badge');
+      if (oldBadge) oldBadge.remove();
+    });
+    var winCard = document.getElementById('hsim-card-' + winnerKey);
+    winCard.classList.add('winner');
+    var badge = document.createElement('div');
+    badge.className = 'hsim-winner-badge';
+    badge.textContent = '🏆 Mejor opción';
+    winCard.appendChild(badge);
+
+    // Chart
+    if (hsimChart) hsimChart.destroy();
+    var ctx = document.getElementById('hsim-chart').getContext('2d');
+    hsimChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: years.map(String),
+        datasets: [
+          {
+            label: '💸 Colchón (pesos)',
+            data: colchonSeries,
+            borderColor: '#ef4444',
+            backgroundColor: 'rgba(239,68,68,.08)',
+            borderWidth: 2.5,
+            borderDash: [6, 4],
+            fill: false,
+            tension: 0.2,
+            pointRadius: 4,
+            pointBackgroundColor: '#ef4444',
+            pointBorderColor: '#fff',
+            pointBorderWidth: 2
+          },
+          {
+            label: '🏦 Plazo fijo (pesos)',
+            data: plazoSeries,
+            borderColor: '#8b5cf6',
+            backgroundColor: 'rgba(139,92,246,.08)',
+            borderWidth: 2.5,
+            fill: false,
+            tension: 0.2,
+            pointRadius: 4,
+            pointBackgroundColor: '#8b5cf6',
+            pointBorderColor: '#fff',
+            pointBorderWidth: 2
+          },
+          {
+            label: '💵 Dólares (en pesos)',
+            data: dolarSeries,
+            borderColor: '#059669',
+            backgroundColor: 'rgba(5,150,105,.08)',
+            borderWidth: 2.5,
+            fill: false,
+            tension: 0.2,
+            pointRadius: 4,
+            pointBackgroundColor: '#059669',
+            pointBorderColor: '#fff',
+            pointBorderWidth: 2
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { labels: { color: '#475569', font: { size: 12, family: 'Inter' } } },
+          tooltip: {
+            backgroundColor: '#fff', titleColor: '#0f172a', bodyColor: '#475569',
+            borderColor: 'rgba(0,0,0,.12)', borderWidth: 1,
+            callbacks: {
+              label: function(ctx) { return ctx.dataset.label + ': $ ' + FMT.format(ctx.parsed.y); }
+            }
+          }
+        },
+        scales: {
+          x: { ticks: { color: '#64748b', font: { family: 'Inter' } }, grid: { color: 'rgba(0,0,0,.06)' } },
+          y: {
+            type: 'logarithmic',
+            ticks: { color: '#64748b', callback: function(v) { return '$ ' + FMT.format(v); } },
+            grid: { color: 'rgba(0,0,0,.06)' }
+          }
+        }
+      }
+    });
+
+    // Insight text
+    var period = startYear + '–' + endYear;
+    var infPct = ((cumInf - 1) * 100).toFixed(0);
+    var dolarVar = (((usdEnd / usdStart) - 1) * 100).toFixed(0);
+    var txt = 'Entre ' + period + ', la inflación acumulada fue de ~' + infPct + '% y el dólar oficial subió ~' + dolarVar + '%. ';
+    if (winnerKey === 'dolar') {
+      txt += 'En este período, haber comprado dólares al oficial fue la mejor estrategia: el tipo de cambio subió proporcionalmente más que la inflación. ';
+    } else if (winnerKey === 'plazo') {
+      txt += 'En este período, el plazo fijo en pesos fue la mejor opción, ya que las tasas de interés lograron compensar (o acercarse a) la inflación. ';
+    } else {
+      txt += 'Ninguna de las opciones logró preservar el poder de compra, pero guardar pesos fue la peor alternativa. ';
+    }
+    txt += 'Los $ ' + FMT.format(monto) + ' originales equivalen a apenas $ ' + FMT.format(Math.round(colchonReal)) + ' en poder de compra de ' + endYear + ' si se quedaron en pesos sin invertir.';
+    document.getElementById('hsim-insight').style.display = 'block';
+    document.getElementById('hsim-insight-text').textContent = txt;
+  };
+
+  document.addEventListener('DOMContentLoaded', function() { setTimeout(runHsim, 300); });
 })();
 </script>
 </body>

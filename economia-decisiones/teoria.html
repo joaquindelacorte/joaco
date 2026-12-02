@@ -44,6 +44,7 @@ body { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; b
 .sidebar-nav a[href="#calculadoras"]:hover, .sidebar-nav a[href="#calculadoras"].active { border-left-color: #0d9488; color: #0d9488; }
 .sidebar-nav a[href="#simulador"]:hover, .sidebar-nav a[href="#simulador"].active { border-left-color: #0d9488; color: #0d9488; }
 .sidebar-nav a[href="#quiz"]:hover, .sidebar-nav a[href="#quiz"].active { border-left-color: #0d9488; color: #0d9488; }
+.sidebar-nav a[href="#evolucion-historica"]:hover, .sidebar-nav a[href="#evolucion-historica"].active { border-left-color: #0d9488; color: #0d9488; }
 .sidebar-nav .nav-icon { font-size: 1.1rem; width: 1.4rem; text-align: center; }
 .sidebar-overlay { display: none; position: fixed; inset: 0; z-index: 49; background: rgba(0,0,0,.3); backdrop-filter: blur(4px); }
 .main { flex: 1; min-width: 0; padding: 2.5rem 2.5rem 4rem; max-width: 920px; margin: 0 auto; }
@@ -141,6 +142,20 @@ body { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; b
 .sim-interpretation { background: linear-gradient(135deg, #f0fdfa 0%, #ecfeff 100%); border: 1px solid rgba(13,148,136,.15); border-radius: 10px; padding: 1rem 1.25rem; }
 .sim-interpretation h4 { font-size: .85rem; font-weight: 700; color: #0f766e; margin-bottom: .4rem; text-transform: uppercase; letter-spacing: .5px; }
 .sim-interpretation p { font-size: .88rem; color: #475569; line-height: 1.6; }
+.sim-formula { margin-top: .5rem; padding: .5rem .75rem; background: rgba(13,148,136,.04); border-radius: 8px; border: 1px dashed rgba(13,148,136,.2); font-size: .78rem; color: #334155; font-family: 'Inter', monospace; line-height: 1.6; transition: background .2s; }
+.sim-formula:hover { background: rgba(13,148,136,.08); }
+.sim-formula .f-label { color: #64748b; font-weight: 500; }
+.sim-formula .f-op { color: #94a3b8; }
+.sim-formula .f-val { font-weight: 700; color: #0d9488; font-variant-numeric: tabular-nums; }
+.sim-formula .f-result { font-weight: 800; font-variant-numeric: tabular-nums; }
+.sim-formula .f-result.positive { color: #059669; }
+.sim-formula .f-result.negative { color: #dc2626; }
+.hist-section { margin-bottom: 4rem; }
+.hist-charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1rem; }
+.hist-chart-box { background: #ffffff; border: 1px solid rgba(0,0,0,.07); border-radius: 12px; padding: 1.25rem; box-shadow: 0 2px 8px rgba(0,0,0,.04); }
+.hist-chart-box h4 { font-size: .9rem; font-weight: 700; color: #0f172a; margin-bottom: .75rem; }
+.hist-chart-box canvas { width: 100% !important; max-height: 300px; }
+.hist-disclaimer { margin-top: 1rem; padding: .75rem 1rem; background: #fffbeb; border: 1px solid rgba(245,158,11,.2); border-radius: 8px; font-size: .82rem; color: #92400e; line-height: 1.5; }
 .quiz-section .section-intro { font-size: .95rem; color: #475569; margin-bottom: 1.5rem; }
 .quiz-card { background: #ffffff; border: 1px solid rgba(0,0,0,.07); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.25rem; transition: all .3s ease; box-shadow: 0 2px 8px rgba(0,0,0,.04); }
 .quiz-card:hover { box-shadow: 0 6px 20px rgba(0,0,0,.08); }
@@ -182,6 +197,7 @@ body { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; b
   .sim-controls { grid-template-columns: 1fr; }
   .sim-outputs { grid-template-columns: 1fr 1fr; }
   .sim-presets { flex-direction: column; }
+  .hist-charts-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -210,6 +226,7 @@ body { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; b
         <a href="#calculadoras"><span class="nav-icon">🧮</span>Calculadoras</a>
       </li>
       <li><a href="#simulador"><span class="nav-icon">🎛️</span>Simulador</a></li>
+      <li><a href="#evolucion-historica"><span class="nav-icon">📉</span>Evolución Histórica</a></li>
       <li><a href="#quiz"><span class="nav-icon">✅</span>Quiz</a></li>
     </ul>
   </aside>
@@ -322,10 +339,10 @@ body { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; b
           </div>
         </div>
         <div class="sim-outputs">
-          <div class="sim-metric"><div class="sim-metric-label">Balanza Comercial (M USD)</div><div class="sim-metric-value neutral" id="sim-out-bc">—</div></div>
-          <div class="sim-metric"><div class="sim-metric-label">Saldo Cuenta Corriente (M USD)</div><div class="sim-metric-value neutral" id="sim-out-cc">—</div></div>
-          <div class="sim-metric"><div class="sim-metric-label">Resultado Fiscal (% PBI)</div><div class="sim-metric-value neutral" id="sim-out-fiscal">—</div></div>
-          <div class="sim-metric"><div class="sim-metric-label">Ratio Deuda/PBI (%)</div><div class="sim-metric-value neutral" id="sim-out-deuda">—</div></div>
+          <div class="sim-metric"><div class="sim-metric-label">Balanza Comercial (M USD)</div><div class="sim-metric-value neutral" id="sim-out-bc">—</div><div class="sim-formula" id="sim-formula-bc"></div></div>
+          <div class="sim-metric"><div class="sim-metric-label">Saldo Cuenta Corriente (M USD)</div><div class="sim-metric-value neutral" id="sim-out-cc">—</div><div class="sim-formula" id="sim-formula-cc"></div></div>
+          <div class="sim-metric"><div class="sim-metric-label">Resultado Fiscal (% PBI)</div><div class="sim-metric-value neutral" id="sim-out-fiscal">—</div><div class="sim-formula" id="sim-formula-fiscal"></div></div>
+          <div class="sim-metric"><div class="sim-metric-label">Ratio Deuda/PBI (%)</div><div class="sim-metric-value neutral" id="sim-out-deuda">—</div><div class="sim-formula" id="sim-formula-deuda"></div></div>
         </div>
         <div class="sim-charts">
           <div class="sim-chart-box"><canvas id="sim-chart-bar" height="260"></canvas></div>
@@ -336,6 +353,18 @@ body { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; b
           <p id="sim-interpretation-text">Ajustá los sliders para ver el análisis.</p>
         </div>
       </div>
+    </section>
+    <section class="section hist-section" id="evolucion-historica">
+      <div class="section-header" style="--section-color:#0d9488;--section-bg:rgba(13,148,136,.06);">
+        <span class="section-badge">📉</span><span class="section-icon">📉</span><h2 class="section-title">Evolución Histórica Ilustrativa</h2>
+      </div>
+      <p style="font-size:.92rem;color:#475569;margin-bottom:1rem;line-height:1.6;">Series mensuales de 12 meses para tres variables clave. Los valores son ilustrativos con fines educativos, diseñados para reflejar dinámicas típicas de una economía como la argentina — no constituyen datos oficiales ni series en tiempo real.</p>
+      <div class="hist-charts-grid">
+        <div class="hist-chart-box"><h4>💱 Tipo de Cambio ($/USD)</h4><canvas id="hist-chart-tc" height="280"></canvas></div>
+        <div class="hist-chart-box"><h4>📈 Inflación Mensual y Acumulada (%)</h4><canvas id="hist-chart-inf" height="280"></canvas></div>
+        <div class="hist-chart-box" style="grid-column: 1 / -1;"><h4>🏦 Tasa de Interés de Referencia (% anual)</h4><canvas id="hist-chart-tasa" height="260"></canvas></div>
+      </div>
+      <div class="hist-disclaimer">⚠️ <strong>Aviso:</strong> Todos los datos mostrados en estos gráficos son ilustrativos y tienen fines exclusivamente educativos. No representan series oficiales del INDEC, BCRA ni ningún organismo público. Para datos reales, consultá las fuentes oficiales.</div>
     </section>
     <section class="section quiz-section" id="quiz">
       <div class="section-header" style="--section-color:#0d9488;--section-bg:rgba(13,148,136,.06);">
@@ -494,6 +523,18 @@ document.addEventListener('DOMContentLoaded', function() {
     else if (r.deudaPbi > 60) texts.push('El ratio deuda/PBI es elevado y merece atención.');
     else texts.push('El ratio deuda/PBI se mantiene en niveles manejables.');
     document.getElementById('sim-interpretation-text').textContent = texts.join(' ');
+    // Update live formulas
+    var fbc = document.getElementById('sim-formula-bc');
+    fbc.innerHTML = '<span class="f-label">Expo</span> <span class="f-op">−</span> <span class="f-label">Impo</span> <span class="f-op">=</span> <span class="f-val">' + r.adjExports.toLocaleString('es-AR') + '</span> <span class="f-op">−</span> <span class="f-val">' + r.adjImports.toLocaleString('es-AR') + '</span> <span class="f-op">=</span> <span class="f-result ' + (r.balanzaComercial >= 0 ? 'positive' : 'negative') + '">' + formatNum(r.balanzaComercial) + '</span>';
+    var fcc = document.getElementById('sim-formula-cc');
+    fcc.innerHTML = '<span class="f-label">Bal.Com.</span> <span class="f-op">−</span> <span class="f-label">Int.Deuda Ext.</span> <span class="f-op">=</span> <span class="f-val">' + formatNum(r.balanzaComercial) + '</span> <span class="f-op">−</span> <span class="f-val">' + Math.round(r.adjExports - r.adjImports - r.cuentaCorriente).toLocaleString('es-AR') + '</span> <span class="f-op">=</span> <span class="f-result ' + (r.cuentaCorriente >= 0 ? 'positive' : 'negative') + '">' + formatNum(r.cuentaCorriente) + '</span>';
+    var ingReales = ((30 / 100) * 640000 * (1 - (inp.inflacion + inp.devaluacion * 0.4 - (inp.tasa - 30) * 0.2 < 0 ? 0 : inp.inflacion + inp.devaluacion * 0.4 - (inp.tasa - 30) * 0.2) * 0.001));
+    var gastoReal = ((inp.gastoPublico / 100) * 640000 * (1 + (inp.inflacion + inp.devaluacion * 0.4 - (inp.tasa - 30) * 0.2 < 0 ? 0 : inp.inflacion + inp.devaluacion * 0.4 - (inp.tasa - 30) * 0.2) * 0.0005));
+    var ffiscal = document.getElementById('sim-formula-fiscal');
+    ffiscal.innerHTML = '<span class="f-label">(Ingresos − Gastos) / PBI</span> <span class="f-op">=</span> (<span class="f-val">' + Math.round(ingReales).toLocaleString('es-AR') + '</span> <span class="f-op">−</span> <span class="f-val">' + Math.round(gastoReal).toLocaleString('es-AR') + '</span>) / <span class="f-val">640.000</span> <span class="f-op">=</span> <span class="f-result ' + (r.resultadoFiscal >= 0 ? 'positive' : 'negative') + '">' + (r.resultadoFiscal >= 0 ? '+' : '') + r.resultadoFiscal.toFixed(2) + '%</span>';
+    var deudaTotal = 400000 + (r.resultadoFiscal < 0 ? -(r.resultadoFiscal / 100 * 640000) : 0);
+    var fdeuda = document.getElementById('sim-formula-deuda');
+    fdeuda.innerHTML = '<span class="f-label">Deuda / PBI</span> <span class="f-op">=</span> <span class="f-val">' + Math.round(deudaTotal).toLocaleString('es-AR') + '</span> <span class="f-op">/</span> <span class="f-val">640.000</span> <span class="f-op">=</span> <span class="f-result ' + (r.deudaPbi < 60 ? 'positive' : r.deudaPbi < 90 ? '' : 'negative') + '">' + r.deudaPbi.toFixed(1) + '%</span>';
   }
   Object.keys(sliders).forEach(function(k) { sliders[k].addEventListener('input', updateOutputs); });
   window.simPreset = function(scenario) {
@@ -529,6 +570,47 @@ document.addEventListener('DOMContentLoaded', function() {
   subBtn.addEventListener('click',function(){var s=score(),pct=Math.round(s/tot*100);subBtn.style.display='none';resDiv.style.display='block';var fill=document.getElementById('quiz-score-fill');fill.style.width='0%';setTimeout(function(){fill.style.width=pct+'%';},100);if(pct>=80)fill.style.background='linear-gradient(90deg,#0d9488,#2dd4bf)';else if(pct>=50)fill.style.background='linear-gradient(90deg,#f59e0b,#fbbf24)';else fill.style.background='linear-gradient(90deg,#dc2626,#f87171)';var el=document.getElementById('quiz-score-number'),cur=0,inc=pct/75;var iv=setInterval(function(){cur+=inc;if(cur>=pct){cur=pct;clearInterval(iv);}el.textContent=Math.round(cur)+'%';},16);document.getElementById('quiz-score-msg').textContent='Respondiste correctamente '+s+' de '+tot+' preguntas.'+(pct>=80?' \u00a1Excelente dominio!':pct>=50?' Buen trabajo, repas\u00e1 los temas donde fallaste.':' Te recomendamos repasar el material y volver a intentarlo.');resDiv.scrollIntoView({behavior:'smooth',block:'center'});});
   retBtn.addEventListener('click',function(){build();ctr.scrollIntoView({behavior:'smooth',block:'start'});});
   build();
+})();
+</script>
+<script>
+(function() {
+  var months = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  var tcData = [950, 980, 1020, 1060, 1100, 1150, 1200, 1280, 1350, 1400, 1470, 1540];
+  var infMensual = [3.2, 3.5, 3.8, 4.1, 3.9, 3.6, 3.3, 2.9, 2.7, 2.5, 2.3, 2.2];
+  var infAcum = []; var acum = 0;
+  infMensual.forEach(function(v) { acum = (1 + acum/100) * (1 + v/100) * 100 - 100; infAcum.push(Math.round(acum * 10) / 10); });
+  var tasaData = [75, 70, 65, 60, 55, 50, 48, 45, 42, 40, 38, 36];
+  var lineDefaults = { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { labels: { color: '#475569', font: { size: 11, family: 'Inter' } } }, tooltip: { backgroundColor: '#fff', titleColor: '#0f172a', bodyColor: '#475569', borderColor: 'rgba(0,0,0,.12)', borderWidth: 1 } }, scales: { x: { ticks: { color: '#64748b', font: { family: 'Inter' } }, grid: { color: 'rgba(0,0,0,.06)' } }, y: { ticks: { color: '#64748b' }, grid: { color: 'rgba(0,0,0,.06)' } } } };
+  document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(function() {
+      new Chart(document.getElementById('hist-chart-tc').getContext('2d'), {
+        type: 'line',
+        data: { labels: months, datasets: [{
+          label: 'TC Nominal ($/USD)', data: tcData,
+          borderColor: '#3b82f6', backgroundColor: 'rgba(59,130,246,.1)',
+          borderWidth: 2.5, fill: true, tension: 0.3, pointRadius: 4, pointBackgroundColor: '#3b82f6', pointBorderColor: '#fff', pointBorderWidth: 2
+        }] },
+        options: Object.assign({}, lineDefaults, { scales: Object.assign({}, lineDefaults.scales, { y: { ticks: { color: '#64748b', callback: function(v) { return '$' + v; } }, grid: { color: 'rgba(0,0,0,.06)' } } }) })
+      });
+      new Chart(document.getElementById('hist-chart-inf').getContext('2d'), {
+        type: 'line',
+        data: { labels: months, datasets: [
+          { label: 'Mensual (%)', data: infMensual, borderColor: '#ef4444', backgroundColor: 'rgba(239,68,68,.08)', borderWidth: 2.5, fill: false, tension: 0.3, pointRadius: 4, pointBackgroundColor: '#ef4444', pointBorderColor: '#fff', pointBorderWidth: 2 },
+          { label: 'Acumulada (%)', data: infAcum, borderColor: '#f59e0b', backgroundColor: 'rgba(245,158,11,.08)', borderWidth: 2.5, fill: true, tension: 0.3, pointRadius: 4, pointBackgroundColor: '#f59e0b', pointBorderColor: '#fff', pointBorderWidth: 2, borderDash: [6, 3] }
+        ] },
+        options: Object.assign({}, lineDefaults, { scales: Object.assign({}, lineDefaults.scales, { y: { ticks: { color: '#64748b', callback: function(v) { return v + '%'; } }, grid: { color: 'rgba(0,0,0,.06)' } } }) })
+      });
+      new Chart(document.getElementById('hist-chart-tasa').getContext('2d'), {
+        type: 'line',
+        data: { labels: months, datasets: [{
+          label: 'Tasa de Referencia (% anual)', data: tasaData,
+          borderColor: '#8b5cf6', backgroundColor: 'rgba(139,92,246,.08)',
+          borderWidth: 2.5, fill: true, tension: 0.3, pointRadius: 4, pointBackgroundColor: '#8b5cf6', pointBorderColor: '#fff', pointBorderWidth: 2
+        }] },
+        options: Object.assign({}, lineDefaults, { scales: Object.assign({}, lineDefaults.scales, { y: { ticks: { color: '#64748b', callback: function(v) { return v + '%'; } }, grid: { color: 'rgba(0,0,0,.06)' } } }) })
+      });
+    }, 200);
+  });
 })();
 </script>
 </body>
